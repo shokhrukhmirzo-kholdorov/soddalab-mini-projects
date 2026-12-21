@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoddaLab Mini Projects</title>
+  <meta name="description" content="Small live 3D scenes made with code. Open one, look around, read the source.">
+  <link rel="icon" href="assets/logo-mark.svg">
+  <style>
+    :root { --ink: #0b1220; --soft: #556074; --blue: #2563eb; --line: #dfe4ec; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
+    header.wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+    .brand img { width: 36px; height: 36px; }
+    .lang { display: flex; gap: 2px; }
+    .lang button { min-width: 44px; min-height: 44px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--soft); cursor: pointer; }
+    .lang button[aria-pressed="true"] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+    main .intro { padding-block: clamp(24px, 5vw, 56px) clamp(26px, 4vw, 44px); }
+    h1 { margin: 0 0 12px; font-size: clamp(36px, 6vw, 68px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+    .intro p { margin: 0; max-width: 46ch; color: var(--soft); font-size: clamp(17px, 1.6vw, 20px); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(18px, 2.5vw, 32px); margin: 0; padding: 0; list-style: none; }
+    .grid li:first-child { grid-column: 1 / -1; }
+    .card { display: block; text-decoration: none; }
+    .card .pic { display: block; overflow: hidden; border-radius: 14px; background: var(--ink); aspect-ratio: 16 / 9; }
+    .card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+    .card:hover img { transform: scale(1.025); }
+    .card h2 { margin: 16px 0 2px; font-size: 24px; letter-spacing: -.02em; }
+    .card:hover h2 { color: var(--blue); }
+    .card p { margin: 0; color: var(--soft); }
+    footer { margin-top: clamp(48px, 8vw, 96px); border-top: 1px solid var(--line); }
+    footer .wrap { padding-block: 24px 40px; color: var(--soft); }
+    footer a { color: var(--blue); font-weight: 600; }
+    @media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .card img { transition: none; } .card:hover img { transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="https://soddalab.uz"><img src="assets/logo-mark.svg" alt="">SoddaLab</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="uz" lang="uz" aria-label="O‘zbekcha">UZ</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 data-t="title"></h1>
+      <p data-t="intro"></p>
+    </div>
+    <ul class="grid" id="grid"></ul>
+  </main>
+  <footer><div class="wrap"><span data-t="footer"></span> <a href="https://soddalab.uz">soddalab.uz</a></div></footer>
+  <script src="projects.js"></script>
+  <script>
+    const TEXT = {
+      en: { title: 'Mini projects', intro: 'Small 3D scenes made with code. They run live in your browser: open one and look around.', footer: 'Made by SoddaLab:' },
+      uz: { title: 'Mini loyihalar', intro: 'Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzeringizda jonli ishlaydi: birini ochib, atrofga qarang.', footer: 'SoddaLab ishi:' },
+    };
+    function store(value) { try { return value ? localStorage.setItem('lang', value) : localStorage.getItem('lang'); } catch { return null; } }
+    function show(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = TEXT[lang][el.dataset.t]; });
+      document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+      document.getElementById('grid').replaceChildren(...window.PROJECTS.map((p) => {
+        const li = document.createElement('li'), a = document.createElement('a'), pic = document.createElement('span');
+        const img = document.createElement('img'), h = document.createElement('h2'), text = document.createElement('p');
+        a.className = 'card'; a.href = p.folder + '/index.html';
+        pic.className = 'pic'; img.src = p.folder + '/' + p.preview; img.alt = '';
+        h.textContent = p.title[lang]; text.textContent = p.text[lang];
+        pic.append(img); a.append(pic, h, text); li.append(a);
+        return li;
+      }));
+    }
+    document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => { store(b.dataset.lang); show(b.dataset.lang); }));
+    const saved = store();
+    show(TEXT[saved] ? saved : navigator.language.startsWith('uz') ? 'uz' : 'en');
+  </script>
+</body>
+</html>
