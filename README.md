@@ -4,14 +4,14 @@
 
 Small 3D scenes made with code. They run live in the browser with [three.js](https://threejs.org), with no build step and nothing to install.
 
-**[Open the live gallery](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/)**
+**[Open the live gallery](https://lab.soddalab.uz/)**
 
 ## Projects
 
 | | Project | Live | Code |
 |---|---|---|---|
-| [![Puppeteer](02-puppeteer/preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/) | **02 Puppeteer**<br>A wooden puppet hands you a sign-in form | [Open](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/) | [Folder](02-puppeteer/) |
-| [![Sakura](01-sakura-glass/preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/) | **01 Sakura**<br>A cherry tree grows on an island at dawn | [Open](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/) | [Folder](01-sakura-glass/) |
+| [![Puppeteer](02-puppeteer/preview.jpg)](https://lab.soddalab.uz/02-puppeteer/) | **02 Puppeteer**<br>A wooden puppet hands you a sign-in form | [Open](https://lab.soddalab.uz/02-puppeteer/) | [Folder](02-puppeteer/) |
+| [![Sakura](01-sakura-glass/preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/) | **01 Sakura**<br>A cherry tree grows on an island at dawn | [Open](https://lab.soddalab.uz/01-sakura-glass/) | [Folder](01-sakura-glass/) |
 
 ## Run it on your computer
 

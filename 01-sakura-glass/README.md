@@ -2,9 +2,9 @@
 
 [O‘zbekcha](README.uz.md)
 
-[![Sakura](preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/)
+[![Sakura](preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/)
 
-**[Open it live](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/)**
+**[Open it live](https://lab.soddalab.uz/01-sakura-glass/)**
 
 A cherry tree on an island at dawn. The scene builds itself step by step: sky, sun, water, island, tree, blossoms, grass, falling petals and a distant city. After that the colors slowly change. There are no 3D models or image files; everything is generated in [`sakura.js`](sakura.js).
 

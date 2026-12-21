@@ -4,14 +4,14 @@
 
 Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzerda [three.js](https://threejs.org) yordamida jonli ishlaydi, hech narsa yig‘ish yoki o‘rnatish shart emas.
 
-**[Jonli galereyani ochish](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/)**
+**[Jonli galereyani ochish](https://lab.soddalab.uz/)**
 
 ## Loyihalar
 
 | | Loyiha | Jonli | Kod |
 |---|---|---|---|
-| [![Qo‘g‘irchoqboz](02-puppeteer/preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/?lang=uz) | **02 Qo‘g‘irchoqboz**<br>Yog‘och qo‘g‘irchoq kirish formasini beradi | [Ochish](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/?lang=uz) | [Papka](02-puppeteer/) |
-| [![Sakura](01-sakura-glass/preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/) | **01 Sakura**<br>Tongda orolda sakura daraxti o‘sib chiqadi | [Ochish](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/) | [Papka](01-sakura-glass/) |
+| [![Qo‘g‘irchoqboz](02-puppeteer/preview.jpg)](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | **02 Qo‘g‘irchoqboz**<br>Yog‘och qo‘g‘irchoq kirish formasini beradi | [Ochish](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | [Papka](02-puppeteer/) |
+| [![Sakura](01-sakura-glass/preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/) | **01 Sakura**<br>Tongda orolda sakura daraxti o‘sib chiqadi | [Ochish](https://lab.soddalab.uz/01-sakura-glass/) | [Papka](01-sakura-glass/) |
 
 ## O‘z kompyuteringizda ishga tushirish
 

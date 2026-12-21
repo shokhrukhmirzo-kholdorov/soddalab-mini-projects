@@ -2,9 +2,9 @@
 
 [O‘zbekcha](README.uz.md)
 
-[![Puppeteer](preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/)
+[![Puppeteer](preview.jpg)](https://lab.soddalab.uz/02-puppeteer/)
 
-**[Open it live](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/)**
+**[Open it live](https://lab.soddalab.uz/02-puppeteer/)**
 
 A wooden snowman puppet dances on a small stage, pulls a rope and lowers a sign-in form for you. Fill it in and press **Sign in**: the strings snap, the curtain opens on a snowy New Year night, and the puppet waves on its own. There are no 3D models or image files; everything is generated in code.
 

@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-[![Qo‘g‘irchoqboz](preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/?lang=uz)
+[![Qo‘g‘irchoqboz](preview.jpg)](https://lab.soddalab.uz/02-puppeteer/?lang=uz)
 
-**[Jonli ochish](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/02-puppeteer/?lang=uz)**
+**[Jonli ochish](https://lab.soddalab.uz/02-puppeteer/?lang=uz)**
 
 Kichik sahnada yog‘och qorbobo qo‘g‘irchoq raqsga tushadi, arqonni tortadi va sizga kirish formasini tushirib beradi. Formani to‘ldirib, **Kirish** tugmasini bosing: iplar uziladi, parda ochilib qorli Yangi yil kechasi ko‘rinadi, qo‘g‘irchoq esa endi o‘zi qo‘l silkiydi. 3D model ham, rasm fayli ham yo‘q, hammasi kod bilan yaratilgan.
 

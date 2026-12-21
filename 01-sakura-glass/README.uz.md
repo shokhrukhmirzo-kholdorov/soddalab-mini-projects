@@ -2,9 +2,9 @@
 
 [English](README.md)
 
-[![Sakura](preview.jpg)](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/)
+[![Sakura](preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/)
 
-**[Jonli ochish](https://shokhrukhmirzo-kholdorov.github.io/soddalab-mini-projects/01-sakura-glass/)**
+**[Jonli ochish](https://lab.soddalab.uz/01-sakura-glass/)**
 
 Tongda, oroldagi sakura daraxti. Sahna bosqichma-bosqich quriladi: osmon, quyosh, suv, orol, daraxt, gullar, maysa, to‘kilayotgan gulbarglar va uzoqdagi shahar. Keyin ranglar sekin almashib turadi. Tayyor 3D model yoki rasm fayllari yo‘q, hammasi [`sakura.js`](sakura.js) ichidagi kod bilan yaratiladi.
 
