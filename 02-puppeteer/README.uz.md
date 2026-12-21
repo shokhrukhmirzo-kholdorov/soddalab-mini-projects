@@ -24,11 +24,11 @@ Manzil oxiriga qo‘shing, masalan `?lang=uz&quality=low`.
 
 | Sozlama | Ma’nosi |
 |---|---|
-| `quality` | `low`, `high` yoki `cinema`. Odatda telefonda `low`, kompyuterda `high` tanlanadi. `cinema` uchun kuchli videokarta kerak. |
+| `quality` | `low`, `lite`, `high` yoki `cinema`. Telefonda `low`, videokartasi protsessor ichida bo‘lgan kompyuterda `lite`, boshqa kompyuterda `high` tanlanadi. Keyin sahna qurilma tezligiga o‘zi moslashadi. `cinema` uchun kuchli videokarta kerak. |
 | `start` | Shuncha soniya oldinga o‘tish. 10 va undan katta bo‘lsa, forma ham o‘tkazib yuboriladi. |
 | `lang` | `uz` bo‘lsa, forma o‘zbekcha chiqadi |
 
-Sekin ishlasa, `?quality=low` bilan ochib ko‘ring.
+Sekin ishlasa, `?quality=lite` bilan ochib ko‘ring.
 
 ## Qanday ishlaydi
 

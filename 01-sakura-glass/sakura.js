@@ -2,7 +2,7 @@
 // A procedural cherry tree on an island at dawn. No models, no image files: everything is code.
 //
 // Drag to look around, scroll or pinch to zoom, double-click to return to the automatic camera.
-// URL options: ?quality=cinema|high|low   ?loop=12 (wind and petal loop, seconds)   ?start=20 (skip ahead, seconds)
+// URL options: ?quality=cinema|high|lite|low   ?loop=12 (wind and petal loop, seconds)   ?start=20 (skip ahead, seconds)
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -17,13 +17,34 @@ const P = new URLSearchParams(location.search);
 const LOOP = Number(P.get('loop') || 12);
 const START = Number(P.get('start') || 0);
 const DPR = window.devicePixelRatio || 1;
-const QUALITY = P.get('quality') || (matchMedia('(pointer:coarse)').matches ? 'low' : 'high');
+const gpuName = (() => {
+  try {
+    const g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info');
+    const n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER));
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return n;
+  } catch { return ''; }
+})();
+// graphics built into the processor (or no graphics card at all) start with the light version
+const WEAK = /swiftshader|llvmpipe|basic render|software|intel(?!.*\barc\b.*\b[ab]\d{3})|radeon(\(tm\))? (vega \d+ )?graphics|vega \d+ mobile/i.test(gpuName);
+const QUALITY = P.get('quality') || (matchMedia('(pointer:coarse)').matches ? 'low' : WEAK ? 'lite' : 'high');
 const Q = {
   cinema:   { dpr: DPR, shadow: 4096, grass: 160000, blossoms: 14000, falling: 1600, front: 140, ground: 7000, water: 900, reflection: 1, dofSamples: 96, raySamples: 64 },
   high: { dpr: Math.min(DPR, 1.5), shadow: 2048, grass: 70000, blossoms: 10000, falling: 900, front: 90, ground: 5000, water: 600, reflection: 0.5, dofSamples: 40, raySamples: 32 },
-  low:   { dpr: Math.min(DPR, 1.25), shadow: 1024, grass: 20000, blossoms: 5000, falling: 400, front: 40, ground: 2500, water: 300, reflection: 0.35, dofSamples: 24, raySamples: 24 },
+  lite: { dpr: Math.min(DPR, 1.5), shadow: 1024, grass: 26000, blossoms: 7000, falling: 500, front: 50, ground: 3000, water: 300, reflection: 0.35, dofSamples: 20, raySamples: 20 },
+  low:   { dpr: Math.min(DPR, 2.5), shadow: 1024, grass: 20000, blossoms: 5000, falling: 400, front: 40, ground: 2500, water: 300, reflection: 0.35, dofSamples: 24, raySamples: 24 },
 }[QUALITY] || null;
 if (!Q) throw new Error('Unknown quality: ' + QUALITY);
+// If frames take too long, move one step down: fewer blur samples, then fewer megapixels. Move back up when there is room.
+const STEPS = [
+  { dof: 99, rays: 99, ms: 4, bloom: true, every: 1, mp: 99 },
+  { dof: 16, rays: 16, ms: 4, bloom: true, every: 1, mp: 3.4 },
+  { dof: 10, rays: 12, ms: 2, bloom: true, every: 2, mp: 2.6 },
+  { dof: 0, rays: 10, ms: 2, bloom: true, every: 3, mp: 2.1 },
+  { dof: 0, rays: 8, ms: 0, bloom: false, every: 4, mp: 1.5 },
+  { dof: 0, rays: 6, ms: 0, bloom: false, every: 4, mp: 1 },
+];
+const ADAPT = !['high', 'cinema'].includes(P.get('quality'));
 
 function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const ease = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
@@ -696,14 +717,16 @@ const dofMat = new THREE.ShaderMaterial({
 });
 const gradeMat = new THREE.ShaderMaterial({
   uniforms: { tDiffuse: { value: null }, uFrame: { value: 0 }, uRes: { value: new THREE.Vector2() },
-    uGrade: { value: 1 }, uTint: { value: v3(1, 1, 1) }, uFade: { value: 1 } },
+    uGrade: { value: 1 }, uTint: { value: v3(1, 1, 1) }, uFade: { value: 1 }, uSharp: { value: 0 } },
   vertexShader: VS,
   fragmentShader: /* glsl */`
     uniform sampler2D tDiffuse; uniform float uFrame; uniform vec2 uRes; varying vec2 vUv;
-    uniform float uGrade, uFade; uniform vec3 uTint;
+    uniform float uGrade, uFade, uSharp; uniform vec3 uTint;
     void main(){
       vec2 c=vUv-.5; float d=dot(c,c); vec2 o=c*d*.012*uGrade;
       vec3 col=vec3(texture2D(tDiffuse,vUv-o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv+o).b);
+      if(uSharp>0.){ vec2 px=1./uRes; vec3 a=texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb, b=texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb, e=texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb, f=texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb;
+        vec3 lo=min(col,min(min(a,b),min(e,f))), hi=max(col,max(max(a,b),max(e,f))), amt=sqrt(clamp(min(lo,1.-hi)/max(hi,.001),0.,1.))*uSharp; col=(col-(a+b+e+f)*amt)/(1.-4.*amt); }
       vec3 raw=col;
       col*=mix(1.,.7,smoothstep(.08,.55,d*1.6));
       vec3 q=fract(vec3(floor(vUv*uRes).xyx+mod(uFrame*vec3(5.588,3.137,5.588),997.))*.1031); q+=dot(q,q.yzx+33.33); float g=fract((q.x+q.y)*q.z)-.5;
@@ -718,14 +741,22 @@ const dofPass = new ShaderPass(dofMat, 'none');
 const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.28, 0.45, 3.0);
 composer.addPass(dofPass); composer.addPass(bloom); composer.addPass(new OutputPass()); composer.addPass(new ShaderPass(gradeMat));
 
-let dofMaxR = 8;
+let dofMaxR = 8, step = 0, tick = 0;
+function setStep(n) {
+  step = n; const L = STEPS[n], dof = Math.min(L.dof, Q.dofSamples), rays = Math.min(L.rays, Q.raySamples);
+  if (sceneRT.samples !== L.ms) { sceneRT.dispose(); sceneRT.samples = L.ms; }
+  if (dofMat.defines.NDOF !== dof || dofMat.defines.NRAYS !== rays) { dofMat.defines.NDOF = dof; dofMat.defines.NRAYS = rays; dofMat.needsUpdate = true; }
+  bloom.enabled = L.bloom;
+  resize();
+}
 function resize() {
-  const w = window.innerWidth, h = window.innerHeight, dpr = Q.dpr;
+  const w = window.innerWidth, h = window.innerHeight, dpr = Math.min(Q.dpr, Math.sqrt(STEPS[step].mp * 1e6 / (w * h)));
   renderer.setPixelRatio(dpr); renderer.setSize(w, h);
   const W = Math.floor(w * dpr), H = Math.floor(h * dpr);
   sceneRT.setSize(W, H);
   composer.setPixelRatio(dpr); composer.setSize(w, h);
   water.getRenderTarget().setSize(Math.floor(W * Q.reflection), Math.floor(H * Q.reflection));
+  gradeMat.uniforms.uSharp.value = QUALITY === 'cinema' ? 0 : dpr < Math.min(DPR, 2) - 0.02 ? 0.16 : step > 1 ? 0.08 : 0;
   const aspect = w / h; camera.aspect = aspect;
   // on a narrow screen (phone) widen the view so the whole tree fits
   const fitWidth = 2 * Math.atan(6.4 / 20.5 / aspect) * 180 / Math.PI;
@@ -818,7 +849,7 @@ function renderFrame(t, clock = t) {
   dofMat.uniforms.uSun.value.set(_sun.x * 0.5 + 0.5, _sun.y * 0.5 + 0.5);
   dofMat.uniforms.uSunVisible.value = (_fw.dot(SUN_DIR) > 0 ? 1 - ease(1.0, 1.6, Math.max(Math.abs(_sun.x), Math.abs(_sun.y))) : 0) * kCinema * G.uSunLevel.value;
   gradeMat.uniforms.uFrame.value = Math.round(clock * 60) % 997;
-  renderer.shadowMap.needsUpdate = true;
+  if (tick++ % STEPS[step].every === 0) renderer.shadowMap.needsUpdate = true;
   renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
   composer.render();
 }
@@ -834,7 +865,22 @@ scene.traverse((o) => { if (o.material) [].concat(o.material).forEach(bindUnifor
 
 renderFrame(TOTAL - 12);
 renderer.compile(scene, camera);
-renderFrame(0);
+if (ADAPT) {
+  setStep(QUALITY === 'low' ? 1 : QUALITY === 'lite' ? 2 : 0);
+  // time a few real frames and pick the step this device can hold
+  const g = renderer.getContext(), px = new Uint8Array(4);
+  const wait = () => { renderer.setRenderTarget(null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+  const measure = () => {
+    let best = 1e9; renderFrame(TOTAL - 12); wait();
+    for (let i = 0; i < 3 && (i < 1 || best < 120); i++) {
+      const a = performance.now(); renderFrame(TOTAL - 12 + i * 0.02); renderFrame(TOTAL - 11.99 + i * 0.02); wait();
+      best = Math.min(best, (performance.now() - a) / 2);
+    }
+    return best;
+  };
+  for (let ms = measure(); ms > 21 && step < STEPS.length - 1; ms = step < STEPS.length - 1 ? measure() : 0) setStep(ms > 90 ? STEPS.length - 1 : step + 1);
+}
+tick = 0; renderFrame(0);
 
 // Live view: the scene builds once, then stays alive while its colors slowly change
 const BUILD_SPEED = 2, COLOR_SPEED = 0.5, COLOR_LOOP = 11.2;
@@ -843,8 +889,22 @@ function liveTime(s) {
   return s < buildTime ? s * BUILD_SPEED : COLORS_START + ((s - buildTime) * COLOR_SPEED) % COLOR_LOOP;
 }
 const t0 = performance.now();
+let last = t0, avg = 16, frames = 0, lastUp = 0, ceiling = 0, calm = 0;
+function adapt(now) {
+  const ms = now - last; last = now;
+  if (!ADAPT || ms > 1000) return;
+  avg += (Math.min(ms, 150) - avg) * 0.06; frames++;
+  if (frames > 45 && avg > 25 && step < STEPS.length - 1) {
+    if (lastUp && now - lastUp < 12000) ceiling = step + 1;
+    setStep(step + (avg > 50 && step < STEPS.length - 2 ? 2 : 1)); frames = 0; calm = 0; avg = 16;
+  } else if (avg < 17.6) {
+    calm += ms;
+    if (calm > 9000 && step > ceiling) { setStep(step - 1); lastUp = now; frames = 0; calm = 0; }
+  } else calm = 0;
+}
 function loop() {
-  const s = START + (performance.now() - t0) / 1000;
+  const now = performance.now(), s = START + (now - t0) / 1000;
+  adapt(now);
   renderFrame(liveTime(s), s);
   requestAnimationFrame(loop);
 }

@@ -1,7 +1,7 @@
 // SoddaLab mini projects: 02 Puppeteer
 // A wooden puppet hands you a sign-in form, then the show goes on. No models, no image files: everything is code.
 // Controls: move the mouse, type in both fields, press Sign in (or Enter)
-// URL options: ?quality=high|low|cinema  ?start=seconds  ?lang=uz
+// URL options: ?quality=high|low|lite|cinema  ?start=seconds  ?lang=uz
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
@@ -21,9 +21,24 @@ const WAIT = 9.25, CLICK = 12.1, PI2 = Math.PI * 2, W = PI2 / TOTAL;
 const QUALITY = {
   cinema: { dpr: devicePixelRatio, shadow: 4096, curtain: 220, ndof: 48, mirror: .5, snow: 2200, puffs: 18, ms: 4 },
   high: { dpr: Math.min(devicePixelRatio, 1.75), shadow: 2048, curtain: 160, ndof: 22, mirror: .4, snow: 1500, puffs: 12, ms: 4 },
-  low: { dpr: Math.min(devicePixelRatio, 1.25), shadow: 1024, curtain: 96, ndof: 12, mirror: .3, snow: 800, puffs: 8, ms: 2 },
+  low: { dpr: Math.min(devicePixelRatio, 2.5), shadow: 1024, curtain: 96, ndof: 12, mirror: .3, snow: 800, puffs: 8, ms: 2 },
+  lite: { dpr: Math.min(devicePixelRatio, 1.5), shadow: 1024, curtain: 80, ndof: 10, mirror: .3, snow: 700, puffs: 6, ms: 2 },
 };
-const Q = QUALITY[PR.get('quality')] || (matchMedia('(pointer: coarse)').matches ? QUALITY.low : QUALITY.high);
+// The browser says which graphics chip it uses: built-in (Intel, AMD APU) and software renderers start from the light scene.
+const gpuName = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), x = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return n; } catch { return ''; } })();
+const WEAK = /swiftshader|llvmpipe|basic render|software|intel(?!.*\barc\b.*\b[ab]\d{3})|radeon(\(tm\))? (vega \d+ )?graphics|vega \d+ mobile/i.test(gpuName);
+const CHOICE = PR.get('quality');
+const Q = QUALITY[CHOICE] || (matchMedia('(pointer: coarse)').matches ? QUALITY.low : WEAK ? QUALITY.lite : QUALITY.high), LITE = Q === QUALITY.lite || Q === QUALITY.low;
+// Steps for slower devices: effects go first, sharpness last. mp = most megapixels to draw, every = shadows and mirror refresh once in N frames.
+const STEPS = [
+  { dof: 99, ms: 4, bloom: true, every: 1, mp: 99 },
+  { dof: 10, ms: 4, bloom: true, every: 1, mp: 3.4 },
+  { dof: 0, ms: 2, bloom: true, every: 2, mp: 2.6 },
+  { dof: 0, ms: 2, bloom: false, every: 3, mp: 2.1 },
+  { dof: 0, ms: 0, bloom: false, every: 4, mp: 1.5 },
+  { dof: 0, ms: 0, bloom: false, every: 4, mp: 1 },
+];
+const ADAPT = CHOICE !== 'high' && CHOICE !== 'cinema';
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('stage'), antialias: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -40,7 +55,11 @@ const camera = new THREE.PerspectiveCamera(34, 1, .5, 140); camera.layers.enable
   const p = new THREE.PMREMGenerator(renderer); scene.environment = p.fromScene(e, .03).texture; scene.environmentIntensity = .28; p.dispose();
 }
 
-const S = buildStage(scene, Q), QG = buildPuppet(scene, S), BOARDS = buildBoards(scene, S, { lang: LANG, sharp: Q === QUALITY.low ? .6 : 1 });
+const S = buildStage(scene, Q), QG = buildPuppet(scene, S), BOARDS = buildBoards(scene, S, { lang: LANG, sharp: Q === QUALITY.low ? .85 : 1 });
+if (LITE) {   // fewer lights and simpler cloth: shaders become shorter
+  S.footlights.forEach((l, i) => { if (i) l.visible = false; else { l.position.x = 0; l.intensity *= 3; l.distance = 11; } });
+  scene.traverse((o) => { if (o.material?.sheen) o.material.sheen = 0; });
+}
 const NIGHT = buildNight(scene, Q);
 const sparksClick = buildSparks(scene, 90, 11, { power: 2.6 }), sparksCut = buildSparks(scene, 46, 23, { power: 1.5, life: .6 }), sparksJoin = buildSparks(scene, 34, 37, { power: 1.1, life: .6 });
 const ropeCord = new Cord(S.rope, .075, 60, 12); scene.add(ropeCord);
@@ -170,11 +189,13 @@ const dofMat = new THREE.ShaderMaterial({ defines: { NDOF: Q.ndof },
    for(int i=0;i<NDOF;i++){ float r=sqrt((float(i)+.5)/float(NDOF))*uMaxR, th=float(i)*2.39996+rot; vec2 uv=vUv+vec2(cos(th),sin(th))*r/uRes;
     float zs=zOf(uv), cs=coc(zs); if(zs>zc) cs=min(cs,cc*2.); float w=clamp(cs-r+1.,0.,1.); sum+=min(texture2D(tCol,uv).rgb,vec3(30.))*w; ws+=w; }
    gl_FragColor=vec4(sum/ws,1.); }` });
-const gradeMat = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, uFrame: { value: 0 }, uRes: { value: new THREE.Vector2() } },
+const gradeMat = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, uFrame: { value: 0 }, uRes: { value: new THREE.Vector2() }, uSharp: { value: 0 } },
   vertexShader: VS, fragmentShader: `
-  uniform sampler2D tDiffuse; uniform float uFrame; uniform vec2 uRes; varying vec2 vUv;
+  uniform sampler2D tDiffuse; uniform float uFrame,uSharp; uniform vec2 uRes; varying vec2 vUv;
   void main(){ vec2 c=vUv-.5; float d=dot(c,c); vec2 o=c*d*.010;
    vec3 col=vec3(texture2D(tDiffuse,vUv-o).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv+o).b);
+   if(uSharp>0.){ vec2 px=1./uRes; vec3 a=texture2D(tDiffuse,vUv+vec2(px.x,0.)).rgb, b=texture2D(tDiffuse,vUv-vec2(px.x,0.)).rgb, e=texture2D(tDiffuse,vUv+vec2(0.,px.y)).rgb, f=texture2D(tDiffuse,vUv-vec2(0.,px.y)).rgb;
+    vec3 lo=min(col,min(min(a,b),min(e,f))), hi=max(col,max(max(a,b),max(e,f))), amt=sqrt(clamp(min(lo,1.-hi)/max(hi,.001),0.,1.))*uSharp; col=(col-(a+b+e+f)*amt)/(1.-4.*amt); }
    col*=mix(1.,.72,smoothstep(.08,.55,d*1.6));
    vec3 q=fract(vec3(floor(vUv*uRes).xyx+mod(uFrame*vec3(5.588,3.137,5.588),997.))*.1031); q+=dot(q,q.yzx+33.33); float g=fract((q.x+q.y)*q.z)-.5;
    col=clamp(col,0.,1.); float yo=dot(col,vec3(.299,.587,.114)); col=mix(vec3(yo),col,.86); col=mix(col,col*col*(3.-2.*col),.14); gl_FragColor=vec4(col+g*.02,1.); }` });
@@ -183,14 +204,20 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .26, .5, 2.6);
 composer.addPass(new ShaderPass(dofMat, 'none')); composer.addPass(bloom); composer.addPass(new OutputPass()); composer.addPass(new ShaderPass(gradeMat));
 
 // ---- size ----
-let pxScale = 1, kw = 1, kh = 1, dprNow = Q.dpr;
+let pxScale = 1, kw = 1, kh = 1, dprNow = Q.dpr, step = 0, tickNo = 0;
+function setStep(n) {
+  step = n; const L = STEPS[n], ms = Math.min(L.ms, Q.ms), dof = Math.min(L.dof, Q.ndof);
+  if (sceneRT.samples !== ms) { sceneRT.dispose(); sceneRT.samples = ms; }
+  if (dofMat.defines.NDOF !== dof) { dofMat.defines.NDOF = dof; dofMat.needsUpdate = true; }
+  bloom.enabled = L.bloom; resize();
+}
 function resize() {
-  kw = innerWidth; kh = innerHeight; const A = kw / kh; renderer.setPixelRatio(dprNow); renderer.setSize(kw, kh, false);
+  kw = innerWidth; kh = innerHeight; const A = kw / kh; dprNow = Math.min(Q.dpr, Math.sqrt(STEPS[step].mp * 1e6 / (kw * kh))); renderer.setPixelRatio(dprNow); renderer.setSize(kw, kh, false);
   const w = Math.floor(kw * dprNow), h = Math.floor(kh * dprNow); sceneRT.setSize(w, h); composer.setPixelRatio(dprNow); composer.setSize(kw, kh);
   S.mirrorRT.setSize(Math.floor(w * Q.mirror), Math.floor(h * Q.mirror)); camera.aspect = A;
   const tg = Math.max(3.1 / 18 / A, Math.tan(17 * Math.PI / 180));
   camera.fov = 2 * Math.atan(tg) * 180 / Math.PI; camera.updateProjectionMatrix(); pxScale = h / (2 * tg);
-  dofMat.uniforms.uRes.value.set(w, h); dofMat.uniforms.uMaxR.value = .007 * h; dofMat.uniforms.uA.value = 7 * .007 * h; gradeMat.uniforms.uRes.value.set(w, h);
+  dofMat.uniforms.uRes.value.set(w, h); dofMat.uniforms.uMaxR.value = .007 * h; dofMat.uniforms.uA.value = 7 * .007 * h; gradeMat.uniforms.uRes.value.set(w, h); gradeMat.uniforms.uSharp.value = CHOICE === 'cinema' ? 0 : dprNow < Math.min(devicePixelRatio, 2) - .02 ? .16 : step > 1 ? .08 : 0;
 }
 
 // ---- frame ----
@@ -234,20 +261,27 @@ function frame(t, clock = t) {
   const c = CAM(t), nx = mouse.x * .55, ny = mouse.y * .3; camera.position.set(c.x + .1 * amb(2) + nx, c.y + .3 + .06 * amb(3, 1) + ny, c.z + .08 * amb(2, 2)); camera.lookAt(c.x * .8 + .02 * amb(3), c.y + .02 * amb(2, 1), 0); camera.updateMatrixWorld();
   dofMat.uniforms.uFocus.value = camera.position.z - lerp(.3, .8, ease(12.6, 13.6, t) * (1 - ease(18, 20, t)));
   gradeMat.uniforms.uFrame.value = Math.round(clock * 60) % 997;
-  renderer.shadowMap.needsUpdate = true; S.drawMirror(renderer, camera);
+  if (tickNo++ % STEPS[step].every === 0) { renderer.shadowMap.needsUpdate = true; S.drawMirror(renderer, camera); }
   renderer.setRenderTarget(sceneRT); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null); composer.render();
 }
 
-resize();
+setStep(!ADAPT ? 0 : Q === QUALITY.low ? 1 : LITE ? 2 : 0);
 // shaders compile in parallel so the loading screen stays smooth
 renderer.setRenderTarget(sceneRT); const ready = renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); await ready;
-frame(7); frame(15); frame(0);
+frame(7); frame(15);
+if (ADAPT) {   // measure the device behind the loading screen and start at a step it can hold
+  const g = renderer.getContext(), px = new Uint8Array(4), wait = () => { renderer.setRenderTarget(null); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+  const measure = () => { let best = 1e9; frame(9.6); wait(); for (let i = 0; i < 3 && (i < 1 || best < 120); i++) { const t0 = performance.now(); frame(9.7 + i * .02); frame(9.71 + i * .02); wait(); best = Math.min(best, (performance.now() - t0) / 2); } return best; };
+  for (let ms = measure(); ms > 21 && step < STEPS.length - 1; ms = step < STEPS.length - 1 ? measure() : 0) setStep(ms > 90 ? STEPS.length - 1 : step + 1);
+}
+tickNo = 0; frame(0);
 
 // ---- live mode ----
 {
   const el = (n) => document.getElementById(n), L = el('username'), P = el('password'), K = el('signin'), X = el('message');
   const M = LANG === 'uz' ? { empty: 'Ikkala maydonni ham to‘ldiring', ok: 'Xush kelibsiz!' } : { empty: 'Please fill in both fields', ok: 'Welcome!' };
   if (LANG === 'uz') { L.setAttribute('aria-label', 'Login'); P.setAttribute('aria-label', 'Parol'); K.textContent = 'Kirish'; el('note').textContent = 'Namoyish: hech narsa yuborilmaydi va saqlanmaydi'; }
+  let lastUp = 0, ceiling = 0, calm = 0;   // ceiling: the best step this device can hold
   let t = +(PR.get('start') || 0), clock = t, old = performance.now(), free = t > WAIT, hover = 0, hoverTarget = 0, shakeAmt = 0, avgMs = 16, frames = 0;
   addEventListener('resize', resize);
   addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = 1 - e.clientY / innerHeight * 2; });
@@ -267,7 +301,11 @@ frame(7); frame(15); frame(0);
     const mx = f >= 0 ? -.7 : THREE.MathUtils.clamp(mouse.x * 1.4 - .5, -1, 1), my = f >= 0 ? (f ? .15 : .45) : THREE.MathUtils.clamp(mouse.y * 1.1, -.8, .8); user.nx += (mx - user.nx) * e; user.ny += (my - user.ny) * e; user.joy += ((L.value && P.value ? 1 : 0) - user.joy) * e;
     frame(t, clock);
     const show = t > 8.9 && !free; place(L, BOARDS.fields[0].g, BOARDS.fields[0].w, BOARDS.fields[0].h, show); place(P, BOARDS.fields[1].g, BOARDS.fields[1].w, BOARDS.fields[1].h, show); place(K, BOARDS.button.g, BOARDS.button.w, BOARDS.button.h, show);
-    avgMs += (Math.min(ms, 100) - avgMs) * .05; if (++frames > 90 && avgMs > 24 && dprNow > .7) { dprNow = Math.max(.7, dprNow * .85); resize(); frames = 0; }   // resolution drops automatically on slow devices
+    if (ADAPT && ms < 1000) {   // a longer gap means the tab was hidden
+      avgMs += (Math.min(ms, 150) - avgMs) * .06; frames++;
+      if (frames > 45 && avgMs > 25 && step < STEPS.length - 1) { if (lastUp && clock - lastUp < 12) ceiling = step + 1; setStep(step + (avgMs > 50 && step < STEPS.length - 2 ? 2 : 1)); frames = 0; calm = 0; avgMs = 16; }
+      else if (avgMs < 17.6) { calm += ms; if (calm > 9000 && step > ceiling) { setStep(step - 1); lastUp = clock; frames = 0; calm = 0; } } else calm = 0;
+    }
   };
   requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); y.classList.add('ready'); setTimeout(() => y.remove(), 1000); }); });
 }

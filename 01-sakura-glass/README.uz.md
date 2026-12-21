@@ -22,11 +22,11 @@ Manzil oxiriga qo‘shing, masalan `?quality=low&start=20`.
 
 | Sozlama | Ma’nosi |
 |---|---|
-| `quality` | `low`, `high` yoki `cinema`. Odatda telefonda `low`, kompyuterda `high` tanlanadi. `cinema` uchun kuchli videokarta kerak. |
+| `quality` | `low`, `lite`, `high` yoki `cinema`. Telefonda `low`, videokartasi protsessor ichida bo‘lgan kompyuterda `lite`, boshqa kompyuterda `high` tanlanadi. Keyin sahna qurilma tezligiga o‘zi moslashadi. `cinema` uchun kuchli videokarta kerak. |
 | `start` | Shuncha soniya oldinga o‘tish |
 | `loop` | Shamol va gulbarglar takrorlanadigan vaqt (soniya), odatda 12 |
 
-Sekin ishlasa, `?quality=low` bilan ochib ko‘ring.
+Sekin ishlasa, `?quality=lite` bilan ochib ko‘ring.
 
 ## Qanday ishlaydi
 

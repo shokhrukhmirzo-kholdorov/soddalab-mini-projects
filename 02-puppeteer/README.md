@@ -24,11 +24,11 @@ Add these to the address, for example `?quality=low&start=8`.
 
 | Option | Meaning |
 |---|---|
-| `quality` | `low`, `high` or `cinema`. Phones get `low` and computers get `high` by default. `cinema` needs a strong graphics card. |
+| `quality` | `low`, `lite`, `high` or `cinema`. Phones get `low`, computers with built-in graphics get `lite`, other computers get `high`. The scene then adapts itself to the speed of the device. `cinema` needs a strong graphics card. |
 | `start` | Skip ahead by this many seconds. From 10 on, the form is skipped too. |
 | `lang` | `uz` shows the form in Uzbek |
 
-If it runs slowly, try `?quality=low`.
+If it runs slowly, try `?quality=lite`.
 
 ## How it works
 

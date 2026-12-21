@@ -22,11 +22,11 @@ Add these to the address, for example `?quality=low&start=20`.
 
 | Option | Meaning |
 |---|---|
-| `quality` | `low`, `high` or `cinema`. Phones get `low` and computers get `high` by default. `cinema` needs a strong graphics card. |
+| `quality` | `low`, `lite`, `high` or `cinema`. Phones get `low`, computers with built-in graphics get `lite`, other computers get `high`. The scene then adapts itself to the speed of the device. `cinema` needs a strong graphics card. |
 | `start` | Skip ahead by this many seconds |
 | `loop` | Length of the wind and petal loop in seconds, 12 by default |
 
-If it runs slowly, try `?quality=low`.
+If it runs slowly, try `?quality=lite`.
 
 ## How it works
 
