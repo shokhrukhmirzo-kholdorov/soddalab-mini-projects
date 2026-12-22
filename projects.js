@@ -1,6 +1,36 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '09-frozen-clock',
+    preview: 'preview.jpg',
+    title: { en: 'Frozen Clock', uz: 'Muzlab qolgan vaqt' },
+    text: { en: 'A clock is frozen at 11:58. Sign in and the New Year begins.', uz: 'Soat 11:58 da muzlab qolgan. Kirsangiz, Yangi yil boshlanadi.' },
+  },
+  {
+    folder: '08-snow-globe',
+    preview: 'preview.jpg',
+    title: { en: 'Snow Globe', uz: 'Shisha shar' },
+    text: { en: 'Snow in a glass globe draws a sign-in form. Sign in and dive into the village.', uz: 'Shisha shar ichidagi qor kirish formasini chizadi. Kirsangiz, qishloqqa sho‘ng‘iysiz.' },
+  },
+  {
+    folder: '07-galaxy-tree',
+    preview: 'preview.jpg',
+    title: { en: 'Galaxy Tree', uz: 'Galaktik archa' },
+    text: { en: 'A galaxy gathers into a New Year tree. Sign in and it bursts into hyperspace.', uz: 'Galaktika archaga aylanadi. Kirsangiz, giperfazoga otiladi.' },
+  },
+  {
+    folder: '06-last-train',
+    preview: 'preview.jpg',
+    title: { en: 'Last Train', uz: 'So‘nggi poyezd' },
+    text: { en: 'A night train brings a sign-in form. Sign in and it leaves for 2027.', uz: 'Tungi poyezd kirish formasini olib keladi. Kirsangiz, u 2027-yilga jo‘naydi.' },
+  },
+  {
+    folder: '05-mandarin-tree',
+    preview: 'preview.jpg',
+    title: { en: 'Mandarin Tree', uz: 'Mandarin archa' },
+    text: { en: 'A mandarin peels itself and becomes a tiny New Year tree in a glass bauble.', uz: 'Mandarin o‘zi artilib, shisha shar ichidagi kichik archaga aylanadi.' },
+  },
+  {
     folder: '04-tashkent',
     preview: 'preview.jpg',
     title: { en: 'Tashkent', uz: 'Toshkent' },

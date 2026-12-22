@@ -10,6 +10,11 @@ Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzerda [three.js](https://three
 
 | | Loyiha | Jonli | Kod |
 |---|---|---|---|
+| [![Muzlab qolgan vaqt](09-frozen-clock/preview.jpg)](https://lab.soddalab.uz/09-frozen-clock/?lang=uz) | **09 Muzlab qolgan vaqt**<br>Soat 11:58 da muzlab qolgan. Kirsangiz, Yangi yil boshlanadi | [Ochish](https://lab.soddalab.uz/09-frozen-clock/?lang=uz) | [Papka](09-frozen-clock/) |
+| [![Shisha shar](08-snow-globe/preview.jpg)](https://lab.soddalab.uz/08-snow-globe/?lang=uz) | **08 Shisha shar**<br>Shisha shar ichidagi qor kirish formasini chizadi. Kirsangiz, qishloqqa sho‘ng‘iysiz | [Ochish](https://lab.soddalab.uz/08-snow-globe/?lang=uz) | [Papka](08-snow-globe/) |
+| [![Galaktik archa](07-galaxy-tree/preview.jpg)](https://lab.soddalab.uz/07-galaxy-tree/?lang=uz) | **07 Galaktik archa**<br>Galaktika archaga aylanadi. Kirsangiz, giperfazoga otiladi | [Ochish](https://lab.soddalab.uz/07-galaxy-tree/?lang=uz) | [Papka](07-galaxy-tree/) |
+| [![So‘nggi poyezd](06-last-train/preview.jpg)](https://lab.soddalab.uz/06-last-train/?lang=uz) | **06 So‘nggi poyezd**<br>Tungi poyezd kirish formasini olib keladi. Kirsangiz, u 2027-yilga jo‘naydi | [Ochish](https://lab.soddalab.uz/06-last-train/?lang=uz) | [Papka](06-last-train/) |
+| [![Mandarin archa](05-mandarin-tree/preview.jpg)](https://lab.soddalab.uz/05-mandarin-tree/?lang=uz) | **05 Mandarin archa**<br>Mandarin o‘zi artilib, shisha shar ichidagi kichik archaga aylanadi | [Ochish](https://lab.soddalab.uz/05-mandarin-tree/?lang=uz) | [Papka](05-mandarin-tree/) |
 | [![Toshkent](04-tashkent/preview.jpg)](https://lab.soddalab.uz/04-tashkent/?lang=uz) | **04 Toshkent**<br>Teleminora nuri kirish formasini, keyin 2027 ni chizadi | [Ochish](https://lab.soddalab.uz/04-tashkent/?lang=uz) | [Papka](04-tashkent/) |
 | [![Samarqand](03-samarkand/preview.jpg)](https://lab.soddalab.uz/03-samarkand/?lang=uz) | **03 Samarqand**<br>Koshin bo‘laklari kirish formasiga, keyin 2027 ga yig‘iladi | [Ochish](https://lab.soddalab.uz/03-samarkand/?lang=uz) | [Papka](03-samarkand/) |
 | [![Qo‘g‘irchoqboz](02-puppeteer/preview.jpg)](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | **02 Qo‘g‘irchoqboz**<br>Yog‘och qo‘g‘irchoq kirish formasini beradi | [Ochish](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | [Papka](02-puppeteer/) |
