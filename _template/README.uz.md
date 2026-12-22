@@ -4,7 +4,7 @@
 
 Yangi loyihani boshlash uchun eng sodda three.js sahnasi.
 
-1. Shu papkadan nusxa oling, raqam va nom bering, masalan `02-my-project`.
+1. Shu papkadan nusxa oling, raqam va nom bering, masalan `11-my-project`.
 2. `index.html` ichida sarlavha va tavsifni o‘zgartiring, sahnani esa `main.js` dagi ikki belgi orasiga yozing.
 3. Yangi papkaga 1600×900 skrinshotni `preview.jpg` nomi bilan saqlang.
 4. Galereyada chiqishi uchun asosiy papkadagi `projects.js` boshiga yozuv qo‘shing.

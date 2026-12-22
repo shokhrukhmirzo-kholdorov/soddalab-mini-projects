@@ -71,12 +71,15 @@
 <div id="message" aria-live="polite"></div>
 <div id="loading" role="status"><i></i><p>Snow is falling…</p></div>
 <script type="module">
-  if (new URLSearchParams(location.search).get('lang') === 'uz') {
-    document.documentElement.lang = 'uz';
-    document.querySelector('#loading p').textContent = 'Qor yog‘moqda…';
-  }
+  const uz = new URLSearchParams(location.search).get('lang') === 'uz', box = document.getElementById('loading'), text = box.querySelector('p');
+  if (uz) { document.documentElement.lang = 'uz'; text.textContent = 'Qor yog‘moqda…'; }
   // let the loading screen paint before the heavy work starts
-  requestAnimationFrame(() => setTimeout(() => import('./main.js'), 60));
+  requestAnimationFrame(() => setTimeout(() => import('./main.js').catch((e) => {
+    if (!document.querySelector('#loading.error')) {   // a file did not load: the engine could not show its own message
+      box.className = 'error'; text.textContent = uz ? 'Sahna ochilmadi. Sahifani yangilab ko‘ring.' : 'The scene could not be opened. Please reload the page.'; box.replaceChildren(text); box.onclick = () => location.reload();
+    }
+    console.error(e);
+  }), 60));
 </script>
 </body>
 </html>

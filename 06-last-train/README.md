@@ -6,7 +6,7 @@
 
 **[Open it live](https://lab.soddalab.uz/06-last-train/)**
 
-A steam locomotive arrives at a snowy mountain station by moonlight, and its carriages carry the sign-in form: the fields are on two carriages and the button is on the front of the engine. Press **Sign in** and the train races across a stone bridge into a golden tunnel marked 2027. There are no 3D models or image files; everything is generated in code.
+By moonlight, a steam locomotive crosses a stone bridge and arrives at a snowy mountain station, and its carriages carry the sign-in form: the fields are on two carriages and the button is on the front of the engine. Press **Sign in** and the train races into a golden tunnel marked 2027. There are no 3D models or image files; everything is generated in code.
 
 This is a demo form. What you type is not sent or stored anywhere, but please don't use a real password.
 

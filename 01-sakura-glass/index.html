@@ -33,6 +33,7 @@
       background: radial-gradient(circle at 50% 42%, #3a1c33, #020107 65%); color: #ffdbe8; font: italic 19px/1.3 Georgia, serif; transition: opacity .9s; }
     #loading.ready { opacity: 0; pointer-events: none; }
     #loading svg { width: 92px; height: 92px; animation: turn 7s linear infinite; will-change: transform; }
+    #loading.error { opacity: 1; pointer-events: auto; cursor: pointer; padding: 24px; text-align: center; }
     #loading.error svg { animation: none; opacity: .4; }
     #loading p { margin: 0; }
     @keyframes turn { to { transform: rotate(1turn); } }
@@ -51,9 +52,11 @@
   <script type="module">
     const uz = new URLSearchParams(location.search).get('lang') === 'uz', box = document.getElementById('loading'), text = box.querySelector('p');
     if (uz) { document.documentElement.lang = 'uz'; text.textContent = 'Sakura uyg‘onmoqda…'; }
+    const fail = (message) => { if (box.classList.contains('error')) return; box.classList.add('error'); text.textContent = message; box.onclick = () => location.reload(); };
+    document.getElementById('scene').addEventListener('webglcontextlost', () => fail(uz ? 'Sahna to‘xtab qoldi. Yangilash uchun bosing.' : 'The scene has stopped. Tap to reload.'));
     // let the loading screen paint before the heavy work starts
     requestAnimationFrame(() => setTimeout(() => import('./sakura.js').then(() => box.classList.add('ready'), (e) => {
-      box.classList.add('error'); text.textContent = uz ? 'Sahna ochilmadi. Sahifani yangilab ko‘ring.' : 'The scene could not be opened. Please reload the page.'; console.error(e);
+      fail(uz ? 'Sahna ochilmadi. Sahifani yangilab ko‘ring.' : 'The scene could not be opened. Please reload the page.'); console.error(e);
     }), 60));
   </script>
 </body>

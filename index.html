@@ -65,11 +65,11 @@
       document.documentElement.lang = lang;
       document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = TEXT[lang][el.dataset.t]; });
       document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-      document.getElementById('grid').replaceChildren(...window.PROJECTS.map((p) => {
+      document.getElementById('grid').replaceChildren(...window.PROJECTS.map((p, i) => {
         const li = document.createElement('li'), a = document.createElement('a'), pic = document.createElement('span');
         const img = document.createElement('img'), h = document.createElement('h2'), text = document.createElement('p');
-        a.className = 'card'; a.href = p.folder + '/index.html';
-        pic.className = 'pic'; img.src = p.folder + '/' + p.preview; img.alt = '';
+        a.className = 'card'; a.href = p.folder + '/index.html' + (lang === 'uz' ? '?lang=uz' : '');
+        pic.className = 'pic'; if (i) img.loading = 'lazy'; img.src = p.folder + '/' + p.preview; img.alt = '';
         h.textContent = p.title[lang]; text.textContent = p.text[lang];
         pic.append(img); a.append(pic, h, text); li.append(a);
         return li;

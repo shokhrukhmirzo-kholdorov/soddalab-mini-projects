@@ -102,10 +102,10 @@ export function buildCity(R, simple) {
   stage(7.9, 3.8, 5.6, .7); g.box(-4.5, 0, -9.4, 6.2, 2.5, 2.6, T.brick, T.roof); portal(-4.5, -7.8, 4., 5.3, 1.2);
   stage(8.3, 3.6, 4, .55); g.box(5, 0, 2., 4.6, 1.7, 1.9, T.brick, T.roof); portal(5, 3.1, 2.7, 3.3, .8);
 
-  // fortress wall: sloping clay, battlements, towers
+  // fortress wall: sloping clay, battlements, towers; the pieces overlap by .12 so the corners have no gaps
   const wall = (x0, z0, x1, z1, H = 2.3) => {
     const L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / .95), ux = (x1 - x0) / L, far = (z1 - z0) / L, nx = -far, nz = ux;
-    for (let i = 0; i < n; i++) { const a = i / n * L, b = (i + 1) / n * L, p = (s, o, y) => [x0 + ux * s + nx * o, y, z0 + far * s + nz * o]; stage(6.6 + r() * .3, 5.4, H + .4, .35 + .3 * r());
+    for (let i = 0; i < n; i++) { const a = i / n * L - (i ? 0 : .12), b = (i + 1) / n * L + (i < n - 1 ? 0 : .12), p = (s, o, y) => [x0 + ux * s + nx * o, y, z0 + far * s + nz * o]; stage(6.6 + r() * .3, 5.4, H + .4, .35 + .3 * r());
       g.quad(p(a, .62, 0), p(b, .62, 0), p(b, .36, H), p(a, .36, H), T.clay); g.quad(p(b, -.62, 0), p(a, -.62, 0), p(a, -.36, H), p(b, -.36, H), T.clay); g.quad(p(a, .36, H), p(b, .36, H), p(b, -.36, H), p(a, -.36, H), T.roof);
       for (const e of [.25, .75]) { const s = a + (b - a) * e, w = .15, t = .07, y = H + .36; for (const o of [.31, -.31]) { const q = (k, m, Y) => p(s + k, o + m, Y); g.quad(q(-w, t, H), q(w, t, H), q(w, t, H + .2), q(-w, t, H + .2), T.clay); g.quad(q(-w, t, H + .2), q(w, t, H + .2), q(w * .4, t, y), q(-w * .4, t, y), T.clay); g.quad(q(w, -t, H), q(-w, -t, H), q(-w * .4, -t, y), q(w * .4, -t, y), T.clay); g.quad(q(w, t, H), q(w, -t, H), q(w * .4, -t, y), q(w * .4, t, y), T.clay); g.quad(q(-w, -t, H), q(-w, t, H), q(-w * .4, t, y), q(-w * .4, -t, y), T.clay); } } }
   };

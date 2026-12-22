@@ -14,8 +14,8 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 
 // ---------- settings ----------
 const P = new URLSearchParams(location.search);
-const LOOP = Number(P.get('loop') || 12);
-const START = Number(P.get('start') || 0);
+const LOOP = Number(P.get('loop')) || 12;
+const START = Number(P.get('start')) || 0;
 const DPR = window.devicePixelRatio || 1;
 const gpuName = (() => {
   try {
@@ -27,14 +27,13 @@ const gpuName = (() => {
 })();
 // graphics built into the processor (or no graphics card at all) start with the light version
 const WEAK = /swiftshader|llvmpipe|basic render|software|intel(?!.*\barc\b.*\b[ab]\d{3})|radeon(\(tm\))? (vega \d+ )?graphics|vega \d+ mobile/i.test(gpuName);
-const QUALITY = P.get('quality') || (matchMedia('(pointer:coarse)').matches ? 'low' : WEAK ? 'lite' : 'high');
+const QUALITY = ['cinema', 'high', 'lite', 'low'].find((q) => q === P.get('quality')) || (matchMedia('(pointer:coarse)').matches ? 'low' : WEAK ? 'lite' : 'high');
 const Q = {
   cinema:   { dpr: DPR, shadow: 4096, grass: 160000, blossoms: 14000, falling: 1600, front: 140, ground: 7000, water: 900, reflection: 1, dofSamples: 96, raySamples: 64 },
   high: { dpr: Math.min(DPR, 1.5), shadow: 2048, grass: 70000, blossoms: 10000, falling: 900, front: 90, ground: 5000, water: 600, reflection: 0.5, dofSamples: 40, raySamples: 32 },
   lite: { dpr: Math.min(DPR, 1.5), shadow: 1024, grass: 26000, blossoms: 7000, falling: 500, front: 50, ground: 3000, water: 300, reflection: 0.35, dofSamples: 20, raySamples: 20 },
   low:   { dpr: Math.min(DPR, 2.5), shadow: 1024, grass: 20000, blossoms: 5000, falling: 400, front: 40, ground: 2500, water: 300, reflection: 0.35, dofSamples: 24, raySamples: 24 },
-}[QUALITY] || null;
-if (!Q) throw new Error('Unknown quality: ' + QUALITY);
+}[QUALITY];
 // If frames take too long, move one step down: fewer blur samples, then fewer megapixels. Move back up when there is room.
 const STEPS = [
   { dof: 99, rays: 99, ms: 4, bloom: true, every: 1, mp: 99 },
@@ -58,7 +57,7 @@ const G = {
   uSkyTop: { value: v3(.09, .14, .33) }, uSkyHorizon: { value: v3(1.25, .58, .32) }, uSkyShade: { value: v3(.78, .62, 1.05) },
   uSunGlow: { value: v3(1, .55, .25) }, uSunDisk: { value: v3(1, .8, .6) },
   uCloudDark: { value: v3(.32, .22, .42) }, uCloudLit: { value: v3(1.3, .6, .35) }, uCloudEdge: { value: v3(1.6, .9, .5) },
-  uSkyLevel: { value: 1 }, uSunLevel: { value: 1 }, uWaterRadius: { value: 1e5 }, uGrowY: { value: 100 },
+  uSkyLevel: { value: 1 }, uSunLevel: { value: 1 }, uGrowY: { value: 100 },
   uOpen: { value: 2 }, uGrassGrow: { value: 2 }, uPetalTint: { value: v3(1, 1, 1) }, uPetalSat: { value: 1 },
 };
 const SUN_DIR = new THREE.Vector3(0.42, 0.15, -1).normalize();
@@ -573,10 +572,9 @@ const water = new Reflector(new THREE.PlaneGeometry(6000, 6000), {
     uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, tNorm: { value: null }, uLoop: { value: 0 } },
     vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vWP;
       void main(){ vUv=textureMatrix*vec4(position,1.); vec4 wp=modelMatrix*vec4(position,1.); vWP=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp; }`,
-    fragmentShader: `uniform vec3 color; uniform sampler2D tDiffuse; uniform sampler2D tNorm; uniform float uLoop; uniform float uWaterRadius;
+    fragmentShader: `uniform vec3 color; uniform sampler2D tDiffuse; uniform sampler2D tNorm; uniform float uLoop;
       varying vec4 vUv; varying vec3 vWP; ${NOISE} ${ATMOSPHERE} ${SKY}
       void main(){
-        if(length(vWP.xz)>uWaterRadius) discard;
         float c=uLoop/6.2831853; vec2 p=vWP.xz;
         vec2 s=(texture2D(tNorm,p/4.+vec2(c,0.)).rg*2.-1.)
               +.7*(texture2D(tNorm,p/2.7+vec2(-c,c)).rg*2.-1.)
@@ -808,14 +806,12 @@ function paletteAt(t) {
 const crownTop = crownBox.max.y + 0.4;
 function applyStages(t) {
   const k = (i) => ease(STAGES_START + i * STAGE_LENGTH + 0.5, STAGES_START + i * STAGE_LENGTH + 2.2, t);
-  const kSky = k(0), kSun = k(1), kWater = k(2), kIsland = k(3), kTree = k(4), kBlossom = k(5), kGrass = k(6), kPetals = k(7), kCity = k(8), kCinema = k(9);
+  const kSky = k(0), kSun = k(1), kIsland = k(3), kTree = k(4), kBlossom = k(5), kGrass = k(6), kPetals = k(7), kCity = k(8), kCinema = k(9);
   applyPalette(paletteAt(t));
   G.uSkyLevel.value = DAWN_LEVEL + (1 - DAWN_LEVEL) * kSky;
   G.uSunLevel.value = kSun;
   sun.intensity = sunIntensity * kSun;
   scene.environmentIntensity = 0.9 * kSky * (0.35 + 0.65 * kSun);
-  G.uWaterRadius.value = kWater >= 1 ? 1e5 : Math.exp(kWater * 11) - 1;
-  water.visible = kWater > 0;
   islandGroup.visible = kIsland > 0; islandGroup.position.y = -1.6 * (1 - kIsland);
   G.uGrowY.value = kTree >= 1 ? 100 : -0.2 + (crownTop + 0.2) * kTree;
   G.uOpen.value = kBlossom >= 1 ? 2 : kBlossom * 1.02;

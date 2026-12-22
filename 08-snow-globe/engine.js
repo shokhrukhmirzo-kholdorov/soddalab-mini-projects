@@ -171,7 +171,7 @@ async function start(o, renderer, canvas) {
 
   // ---------- live ----------
   const U = el('username'), P = el('password'), B = el('signin'), say = (m) => { if (!U) return; el('message').textContent = ''; setTimeout(() => { el('message').textContent = m; }, 30); };
-  let t = Math.min(Math.max(+PARAMS.get('start') || 0, 0), TOTAL - .01), clock = t, old = performance.now(), free = !!times && t >= times.release, over = 0, shake = 0, lost = false, avgMs = 16, frames = 0, ceiling = 0, raisedAt = 0, calm = 0;
+  let t = Math.min(Math.max(+PARAMS.get('start') || 0, 0), TOTAL - .01), clock = t, old = performance.now(), free = !!times && t >= times.release, over = 0, shake = 0, lost = false, glide = null, sumMs = 0, frames = 0, ceiling = 0, raisedAt = 0, calm = 0, limitMs = 25, trial = null;
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; for (const x of [U, P, B]) if (x) x.style.display = 'none'; showError(TEXT.stopped); });
   addEventListener('resize', () => { if (!lost) resize(); });
   addEventListener('pointermove', (e) => { mouse.tx = e.clientX / kw * 2 - 1; mouse.ty = 1 - e.clientY / kh * 2; });
@@ -183,11 +183,11 @@ async function start(o, renderer, canvas) {
   });
   const recenter = () => { mouse.tx = mouse.ty = 0; }; document.addEventListener('pointerleave', recenter);
   if (matchMedia('(pointer: coarse)').matches) for (const n of ['pointerup', 'pointercancel']) addEventListener(n, recenter);
-  document.addEventListener('visibilitychange', () => { old = performance.now(); avgMs = 16; frames = 0; calm = 0; });
+  document.addEventListener('visibilitychange', () => { old = performance.now(); sumMs = frames = calm = 0; });
   if (FORM) {
     if (LANG === 'uz') { U.setAttribute('aria-label', 'Login'); P.setAttribute('aria-label', 'Parol'); B.textContent = 'Kirish'; el('note').textContent = 'Namoyish: hech narsa yuborilmaydi va saqlanmaydi'; }
     for (const [n, v] of [['pointerenter', 1], ['pointerleave', 0], ['focus', 1], ['blur', 0]]) B.addEventListener(n, () => { over = v; });
-    const signIn = () => { if (free || t < times.ready || lost) return; if (!U.value.trim() || !P.value) { shake = 1; say(TEXT.empty); (U.value.trim() ? P : U).focus(); return; } free = true; say(TEXT.ok); document.activeElement?.blur(); };
+    const signIn = () => { if (free || t < times.ready || lost) return; if (!U.value.trim() || !P.value) { shake = 1; say(TEXT.empty); (U.value.trim() ? P : U).focus(); return; } free = true; glide = { t0: t, u: 0 }; say(TEXT.ok); document.activeElement?.blur(); };
     B.addEventListener('click', signIn); U.addEventListener('keydown', (e) => { if (e.key === 'Enter') P.focus(); }); P.addEventListener('keydown', (e) => { if (e.key === 'Enter') signIn(); });
   }
 
@@ -198,20 +198,31 @@ async function start(o, renderer, canvas) {
     for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { _b.set(a * m.w / 2, b * m.h / 2, m.z).applyMatrix4(m.g.matrixWorld).project(camera); const x = (_b.x + 1) / 2 * kw, y = (1 - _b.y) / 2 * kh; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     e.style.transform = `translate(${x0}px,${y0}px)`; e.style.width = x1 - x0 + 'px'; e.style.height = y1 - y0 + 'px';
   };
+  const adapt = (avg) => {   // mean of 40 frames: step down when slow, step up again after a long smooth run
+    const last = STEPS.length - 1;
+    if (trial) {
+      if (avg > trial.ms * .9) {   // the lower step did not help (a 30 Hz display): after two tries the quality comes back
+        if (!trial.twice && step < last) { trial.twice = true; setStep(step + 1); } else { limitMs = avg * 1.3; setStep(trial.step); trial = null; }
+        return;
+      }
+      if (trial.soon) ceiling = trial.step + 1; trial = null;
+    }
+    if (avg > limitMs && step < last) { trial = { step, ms: avg, soon: raisedAt && clock - raisedAt < 12 }; calm = 0; setStep(Math.min(last, step + (avg > 50 ? 2 : 1))); }
+    else if (avg < 17.6) { limitMs = 25; calm += avg * 48; if (calm > 9000 && step > ceiling) { setStep(step - 1); raisedAt = clock; calm = 0; } } else calm = 0;
+  };
   const tick = (now) => {
     if (lost) return; requestAnimationFrame(tick); const ms = now - old, dt = Math.min(.05, Math.max(0, ms / 1000)); old = now; clock += dt; t += dt;
-    if (FORM) { if (!free && t > times.wait) t = times.wait; if (free && t < times.release) t = times.release; }
+    if (FORM && !free && t > times.wait) t = times.wait;
+    if (glide) {   // after sign-in the wait -> release stretch passes smoothly in 0.35 s and ends at normal speed
+      const q = glide, u = q.u = Math.min(1, q.u + dt / .35); t = q.t0 + (times.release - q.t0) * u * u * (3 - 2 * u) + .35 * u * u * (u - 1); if (u === 1) glide = null;
+    }
     if (t >= TOTAL) { t -= TOTAL; free = false; if (FORM) U.value = P.value = ''; }
     const e = 1 - Math.exp(-dt * 5); mouse.x += (mouse.tx - mouse.x) * e; mouse.y += (mouse.ty - mouse.y) * e; shake *= Math.exp(-dt * 2.6);
     for (const c of clicks) c.age = clock - c.clock; clicks = clicks.filter((c) => c.age < (o.clickLife ?? 6));
     if (FORM) { const a = document.activeElement, open = t < times.close; Object.assign(typed, { l: open ? U.value : '', p: open ? P.value : '', f: a === U ? 0 : a === P ? 1 : -1 }); }
     s.shake = shake > .03 ? shake : 0; s.hover += ((free ? 0 : over) - s.hover) * (1 - Math.exp(-dt * 12)); frame(t, clock);
     if (FORM) { const on = t >= times.ready && !free; place(U, FORM.fields[0], on); place(P, FORM.fields[1], on); place(B, FORM.button, on); }
-    if (ADAPT && ms < 1000) {   // step down when slow, step up again after a long smooth run
-      avgMs += (Math.min(ms, 150) - avgMs) * .06; frames++;
-      if (frames > 45 && avgMs > 25 && step < STEPS.length - 1) { if (raisedAt && clock - raisedAt < 12) ceiling = step + 1; setStep(step + (avgMs > 50 && step < STEPS.length - 2 ? 2 : 1)); frames = 0; calm = 0; avgMs = 16; }
-      else if (avgMs < 17.6) { calm += ms; if (calm > 9000 && step > ceiling) { setStep(step - 1); raisedAt = clock; frames = 0; calm = 0; } } else calm = 0;
-    }
+    if (ADAPT && ms < 1000) { if (++frames > 8) sumMs += Math.min(ms, 150); if (frames === 48) { const avg = sumMs / 40; sumMs = frames = 0; adapt(avg); } }   // the first 8 frames after a change do not count
   };
   requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); if (y && !failed) { y.classList.add('ready'); setTimeout(() => { if (!failed) y.remove(); }, 1000); } }); });
 }

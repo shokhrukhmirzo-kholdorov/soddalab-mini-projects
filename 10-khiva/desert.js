@@ -7,7 +7,7 @@ export const TOUCHES = 5;
 // uniforms shared by every material of the scene
 export const sharedUniforms = (plan) => ({
   uT: { value: 0 }, uDusk: { value: 0 }, uTrail: { value: 1 }, uHead: { value: 50 }, uPlan: { value: plan }, uPile: { value: 0 }, uBuilt: { value: 0 }, uLines: { value: 0 },
-  uSun: { value: new THREE.Vector3(-.14, .064, -1).normalize() }, uTouch: { value: Array.from({ length: TOUCHES }, () => new THREE.Vector4(0, 0, 99, 0)) }, uTip: { value: new THREE.Vector4(0, 0, 0, 0) },
+  uSun: { value: new THREE.Vector3(-.14, .064, -1).normalize() }, uTouch: { value: Array.from({ length: TOUCHES }, () => new THREE.Vector4(0, 0, 99, 0)) },
 });
 
 export const AIR = /* glsl */`
@@ -24,7 +24,7 @@ vec3 haze(vec3 c,vec3 w){ vec3 v=w-cameraPosition; float d=length(v); v/=d; v.y=
 
 export const RELIEF = /* glsl */`
 #define sq(x) ((x)*(x))
-uniform float uTrail,uHead,uPile,uBuilt,uLines; uniform sampler2D uPlan; uniform vec4 uTouch[${TOUCHES}]; uniform vec4 uTip;
+uniform float uTrail,uHead,uPile,uBuilt,uLines; uniform sampler2D uPlan; uniform vec4 uTouch[${TOUCHES}];
 float trailX(float z){ return -2.5*sin((z-12.)*.21)*smoothstep(12.,20.,z); }
 float trailD(vec2 p){ float e=.05,k=(trailX(p.y+e)-trailX(p.y-e))/(2.*e); return (p.x-trailX(p.y))/sqrt(1.+k*k); }
 float trailA(vec2 p){ return smoothstep(uHead-.25,uHead+.7,p.y)*smoothstep(10.6,11.8,p.y)*uTrail; }
@@ -87,7 +87,6 @@ export function buildSand(U, { cols, rows }) {
         gLine=A*(exp(-dd*dd/s2)*(.45+3.2*smoothstep(.42,.72,mj))*sqrt(.0007/s2)*1.25+.30*exp(-dd*dd/.05)*step(.90,grain2)+.10*exp(-dd/.16))*(.62+1.7*fresh);
         gRing=0.; for(int i=0;i<${TOUCHES};i++){ vec4 q=uTouch[i]; if(q.w>0.){ float l=length(p-q.xy),R=q.z*3.2; gRing+=q.w*(exp(-sq((l-R)/.14))*.8+exp(-l*l/.20)*exp(-q.z*.7)*1.3)*coarse;
           if(i>0&&uTouch[i-1].w>0.){ float s=abs(segment(p,uTouch[i-1].xy,q.xy)-.16); gRing+=min(q.w,uTouch[i-1].w)*exp(-s*s/.006)*1.1*coarse; } } }
-        gRing+=uTip.w*exp(-dot(p-uTip.xy,p-uTip.xy)/.35)*.30*coarse;
         diffuseColor.rgb=c;`)
       .replace('#include <normal_fragment_maps>', /* glsl */`
         { float e=max(.012,dist*.0016); vec2 q=vW.xz; float h0=fine(q,ko)+trailH(q)+pileH(q), hx=fine(q+vec2(e,0.),ko)+trailH(q+vec2(e,0.))+pileH(q+vec2(e,0.)), hz=fine(q+vec2(0.,e),ko)+trailH(q+vec2(0.,e))+pileH(q+vec2(0.,e));

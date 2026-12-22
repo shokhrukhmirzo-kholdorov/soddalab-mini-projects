@@ -56,10 +56,11 @@ await runScene({
 
         // camera
         const kx = keys(t, [[0, .5], [2.4, -.35], [4.2, 0], [B, 0], [B + 2, -.3], [total, .5]]), ky = keys(t, [[0, .6], [2.4, .1], [4.2, .1], [B, .1], [B + 2, .35], [total, .6]]), kz = keys(t, [[0, 9.9], [2.4, 10.4], [4.3, 9.75], [B + .1, 9.45], [B + .9, 10.6], [B + 2.6, 9.2], [total, 9.9]]);
-        camera.position.set(kx + .06 * s.wave(2), ky, kz); camera.lookAt(kx * .3, lerp(.1, .02, mg), 0); camera.rotateZ(.16 * w * Math.sin((t - B) * .9));
+        const lift = .28 * wide * mg; // wide screens: the star of the tree stays inside the frame
+        camera.position.set(kx + .06 * s.wave(2), ky + lift, kz); camera.lookAt(kx * .3, lerp(.1, .02, mg) + lift, 0); camera.rotateZ(.16 * w * Math.sin((t - B) * .9));
         warp.u.uK.value = w * 1.15; warp.u.uT.value = 13 * Math.max(0, t - B) - .8 * Math.max(0, t - B) ** 2 * w;
         sky.update(s, w, camera); planets.update(s); gifts2.update(s, galaxy.g, camera, wide);
-        U.uForm.value.set(ease(WAIT - 3.2, WAIT - 2.05, t) * (1 - ease(B + .16, B + .56, t)), lerp(1, 1.32, wide), camera.position.z - 2, -.4 / lerp(1, 1.32, wide));
+        U.uForm.value.set(ease(WAIT - 3.2, WAIT - 2.05, t) * (1 - ease(B + .16, B + .56, t)), lerp(1, 1.32, wide), camera.position.z - 2, (-.4 - lift) / lerp(1, 1.32, wide));
         U.uFormAll.value = ease(WAIT - 3.95, WAIT - 3.15, t) * (1 - ease(B + .16, B + .56, t));
         F.group.scale.setScalar(lerp(1, 1.32, wide)); F.group.position.set(0, -.3 + .02 * s.wave(3), 2); F.group.rotation.set(.012 * s.wave(2), .03 * s.wave(1, 1), 0);
       } };

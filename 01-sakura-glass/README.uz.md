@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-[![Sakura](preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/)
+[![Sakura](preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/?lang=uz)
 
-**[Jonli ochish](https://lab.soddalab.uz/01-sakura-glass/)**
+**[Jonli ochish](https://lab.soddalab.uz/01-sakura-glass/?lang=uz)**
 
-Tongda, oroldagi sakura daraxti. Sahna bosqichma-bosqich quriladi: osmon, quyosh, suv, orol, daraxt, gullar, maysa, to‘kilayotgan gulbarglar va uzoqdagi shahar. Keyin ranglar sekin almashib turadi. Tayyor 3D model yoki rasm fayllari yo‘q, hammasi [`sakura.js`](sakura.js) ichidagi kod bilan yaratiladi.
+Tongda, oroldagi sakura daraxti. Sahna bosqichma-bosqich quriladi: osmon bilan suv, quyosh, orol, daraxt, gullar, maysa, to‘kilayotgan gulbarglar va uzoqdagi shahar. Keyin ranglar sekin almashib turadi. Tayyor 3D model yoki rasm fayllari yo‘q, hammasi [`sakura.js`](sakura.js) ichidagi kod bilan yaratiladi.
 
 ## Boshqarish
 
@@ -18,13 +18,14 @@ Tongda, oroldagi sakura daraxti. Sahna bosqichma-bosqich quriladi: osmon, quyosh
 
 ## Sozlamalar
 
-Manzil oxiriga qo‘shing, masalan `?quality=low&start=20`.
+Manzil oxiriga qo‘shing, masalan `?lang=uz&quality=low`.
 
 | Sozlama | Ma’nosi |
 |---|---|
 | `quality` | `low`, `lite`, `high` yoki `cinema`. Telefonda `low`, videokartasi protsessor ichida bo‘lgan kompyuterda `lite`, boshqa kompyuterda `high` tanlanadi. Keyin sahna qurilma tezligiga o‘zi moslashadi. `cinema` uchun kuchli videokarta kerak. |
 | `start` | Shuncha soniya oldinga o‘tish |
 | `loop` | Shamol va gulbarglar takrorlanadigan vaqt (soniya), odatda 12 |
+| `lang` | `uz` bo‘lsa, yuklanish yozuvi o‘zbekcha chiqadi |
 
 Sekin ishlasa, `?quality=lite` bilan ochib ko‘ring.
 

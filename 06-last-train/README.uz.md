@@ -6,7 +6,7 @@
 
 **[Jonli ochish](https://lab.soddalab.uz/06-last-train/?lang=uz)**
 
-Oydin kechada parovoz qorli tog‘ bekatiga kirib keladi. Kirish formasi uning o‘zida: maydonlar ikki vagonda, tugma esa parovoz peshonasida. **Kirish** tugmasini bosing: poyezd toshko‘prikdan o‘tib, 2027 yozilgan oltin tunnelga kirib ketadi. 3D model ham, rasm fayli ham yo‘q, hammasi kod bilan yaratilgan.
+Oydin kechada parovoz toshko‘prikdan o‘tib, qorli tog‘ bekatiga kirib keladi. Kirish formasi uning o‘zida: maydonlar ikki vagonda, tugma esa parovoz peshonasida. **Kirish** tugmasini bosing: poyezd 2027 yozilgan oltin tunnelga kirib ketadi. 3D model ham, rasm fayli ham yo‘q, hammasi kod bilan yaratilgan.
 
 Bu namoyish formasi. Yozganlaringiz hech qayerga yuborilmaydi va saqlanmaydi, lekin baribir haqiqiy parolingizni yozmang.
 

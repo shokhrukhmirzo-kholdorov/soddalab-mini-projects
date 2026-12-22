@@ -72,7 +72,6 @@ runScene({
         // touches on the sand
         const B = u.uTouch.value; for (let i = 0; i < TOUCHES; i++) B[i].set(0, 0, 99, 0); let i = 0;
         for (const b of s.clicks.slice(-TOUCHES)) { b.spot ??= toGround(b.ray) || 0; if (b.spot) B[i++].set(b.spot[0], b.spot[1], b.age, Math.max(0, 1 - b.age / 6)); }
-        const n = toGround(s.ray); u.uTip.value.set(n ? n[0] : 0, n ? n[1] : 0, 0, n ? 1 : 0);
         particles.material.uniforms.uPx.value = s.px; particles.material.uniforms.uCam.value.copy(camera.position);
       },
       focus(t) { const T = (t + LEAD) % PERIOD, c = camera.position; const near = Math.max(4, c.z - Math.min(headZ(T), c.z - 5) + .5), far = ease(3.6, 5, T) * (1 - ease(22.4, 23.7, T)); return lerp(near, lerp(c.distanceTo(center.set(0, 1, 3)), c.distanceTo(center.set(KALTA.x, 3.5, KALTA.z + 1.5)) * .8, ease(8.5, 10, T) * (1 - ease(14, 15.5, T))), far); },

@@ -6,11 +6,12 @@ export const PI2 = Math.PI * 2;
 // all parts share these uniforms: uM disk->tree, uF share of the loop, uA rotation, uH ring, uK size of the disk, uZ strike
 export const U = { uM: { value: 0 }, uF: { value: 0 }, uA: { value: 0 }, uH: { value: 0 }, uK: { value: 2.9 }, uZ: { value: 0 }, uPx: { value: 800 }, uWide: { value: 1 }, uN: { value: null }, uForm: { value: new THREE.Vector4(0, 1, 8, 0) }, uFormAll: { value: 0 } };
 
-export const MORPH = /* glsl */`
-uniform float uM,uF,uA,uH,uK,uZ,uPx,uWide;
-uniform vec4 uForm; uniform float uFormAll;
+export const VEIL = /* glsl */`uniform vec4 uForm;
 // fades what is behind the fields: uForm = (visibility, size, distance, y)
-float veil(vec4 q){ vec2 p=q.xy*(uForm.z/max(.1,-q.z))/uForm.y; p.y-=uForm.w; vec2 a=abs(p-vec2(0.,.7)), b=abs(p-vec2(0.,.05)); float x=smoothstep(1.46,1.34,abs(p.x)); return 1.-uForm.x*x*max(smoothstep(.32,.24,a.y),smoothstep(.32,.24,b.y)); }
+float veil(vec4 q){ vec2 p=q.xy*(uForm.z/max(.1,-q.z))/uForm.y; p.y-=uForm.w; vec2 a=abs(p-vec2(0.,.7)), b=abs(p-vec2(0.,.05)); float x=smoothstep(1.46,1.34,abs(p.x)); return 1.-uForm.x*x*max(smoothstep(.32,.24,a.y),smoothstep(.32,.24,b.y)); }`;
+export const MORPH = /* glsl */`
+uniform float uM,uF,uA,uH,uK,uZ,uPx,uWide,uFormAll;
+${VEIL}
 // the rectangle of the whole form (fields and button): fades the garlands a bit before the fields appear
 float veilK(vec4 q){ vec2 p=q.xy*(uForm.z/max(.1,-q.z))/uForm.y; p.y-=uForm.w; return 1.-uFormAll*smoothstep(1.66,1.4,abs(p.x))*smoothstep(1.12,.96,p.y)*smoothstep(-1.,-.84,p.y); }
 float gM(float v){ return smoothstep(v*.42, v*.42+.58, uM); }

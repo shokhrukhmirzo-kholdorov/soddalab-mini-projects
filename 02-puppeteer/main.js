@@ -262,7 +262,9 @@ function frame(t, clock = t) {
   sparksClick.center.set(_a.x + .3, _a.y, _a.z + .35); sparksClick.update(t - CLICK, pxScale);
   sparksCut.center.set(p.x, 4.6 + p.y, p.z + .3); sparksCut.update(t - 12.4, pxScale); sparksJoin.center.set(p.x, 4.6 + p.y, p.z + .3); sparksJoin.update(t - 19.62, pxScale);
   // camera
-  const c = CAM(t); if (near) c.y += near.y; const nx = mouse.x * .55, ny = mouse.y * .3; camera.position.set(c.x + .1 * amb(2) + nx, c.y + .3 + .06 * amb(3, 1) + ny, c.z + .08 * amb(2, 2)); camera.lookAt(c.x * .8 + .02 * amb(3), c.y + .02 * amb(2, 1), 0); camera.updateMatrixWorld();
+  const c = CAM(t), rest = t < 11.7 ? 0 : 1 - ease(11.7, 13.5, t);   // rest: signing in skips from WAIT to 11.7, the camera glides over the gap
+  if (rest) { const a = CAM(WAIT), b = CAM(11.7); for (const n in c) c[n] += (a[n] - b[n]) * rest; }
+  if (near) c.y += near.y; const nx = mouse.x * .55, ny = mouse.y * .3; camera.position.set(c.x + .1 * amb(2) + nx, c.y + .3 + .06 * amb(3, 1) + ny, c.z + .08 * amb(2, 2)); camera.lookAt(c.x * .8 + .02 * amb(3), c.y + .02 * amb(2, 1), 0); camera.updateMatrixWorld();
   dofMat.uniforms.uFocus.value = camera.position.z - lerp(.3, .8, ease(12.6, 13.6, t) * (1 - ease(18, 20, t)));
   gradeMat.uniforms.uFrame.value = Math.round(clock * 60) % 997;
   if (tickNo++ % STEPS[step].every === 0) { renderer.shadowMap.needsUpdate = true; S.drawMirror(renderer, camera); }
@@ -286,7 +288,7 @@ tickNo = 0; frame(0);
   const M = LANG === 'uz' ? { empty: 'Ikkala maydonni ham to‘ldiring', ok: 'Xush kelibsiz!' } : { empty: 'Please fill in both fields', ok: 'Welcome!' };
   if (LANG === 'uz') { L.setAttribute('aria-label', 'Login'); P.setAttribute('aria-label', 'Parol'); K.textContent = 'Kirish'; el('note').textContent = 'Namoyish: hech narsa yuborilmaydi va saqlanmaydi'; }
   let lastUp = 0, ceiling = 0, calm = 0;   // ceiling: the best step this device can hold
-  let t = +(PR.get('start') || 0), clock = t, old = performance.now(), free = t > WAIT, hover = 0, hoverTarget = 0, shakeAmt = 0, avgMs = 16, frames = 0;
+  let t = +PR.get('start') || 0, clock = t, old = performance.now(), free = t > WAIT, hover = 0, hoverTarget = 0, shakeAmt = 0, avgMs = 16, frames = 0;
   addEventListener('resize', resize);
   addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = 1 - e.clientY / innerHeight * 2; });
   K.addEventListener('pointerenter', () => { hoverTarget = 1; }); K.addEventListener('pointerleave', () => { hoverTarget = 0; }); K.addEventListener('focus', () => { hoverTarget = 1; }); K.addEventListener('blur', () => { hoverTarget = 0; });
@@ -311,5 +313,5 @@ tickNo = 0; frame(0);
       else if (avgMs < 17.6) { calm += ms; if (calm > 9000 && step > ceiling) { setStep(step - 1); lastUp = clock; frames = 0; calm = 0; } } else calm = 0;
     }
   };
-  requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); y.classList.add('ready'); setTimeout(() => y.remove(), 1000); }); });
+  requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); y.classList.add('ready'); setTimeout(() => { if (!y.classList.contains('error')) y.remove(); }, 1000); }); });
 }

@@ -30,7 +30,7 @@ function frostImage(w, h, seed) {
 
 // on wide screens the clock would look small: move closer, except while the form is open
 let CAM = null;
-const zoomAt = (t) => { if (!CAM) return 1; const a = ease(1, 1.6, CAM.aspect), f = ease(1.3, 3.5, t) * (1 - ease(PRESS + .15, STRIKE + .75, t)); return 1 + a * (1 - f) * (.28 - .14 * ease(STRIKE, STRIKE + 1.5, t) * (1 - ease(14.5, 16, t))); };
+const zoomAt = (t) => { if (!CAM) return 1; const a = ease(1, 1.6, CAM.aspect), f = ease(1.3, 3.5, t) * (1 - ease(PRESS + .15, STRIKE + .75, t)); return 1 + a * (1 - f) * (.28 - (.14 + .14 * ease(12.4, 13.4, t)) * ease(STRIKE, STRIKE + 1.5, t) * (1 - ease(14.5, 16, t))); };
 await runScene({
   total: TOTAL, heavy: 11, environment: ENVIRONMENT, background: 0x03071a, cam: { halfw: 2.15, dist: 10, mintg: .34, near: .3, far: 240, zoom: (t) => zoomAt(t) },
   bloom: [.22, .5, 2.1], dof: { power: .22 }, warmup: [3.2, 8.75, 9.6, 11], form: { wait: WAIT, ready: 4.4 },

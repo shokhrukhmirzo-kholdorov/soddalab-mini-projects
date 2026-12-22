@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32, ease, lerp } from './utils.js';
-import { U, PI2, morphJs } from './morph.js';
+import { U, PI2, VEIL, morphJs } from './morph.js';
 
 const V = new THREE.Vector3(), W = new THREE.Vector3(), Qr = new THREE.Quaternion(), S = new THREE.Vector3(), M = new THREE.Matrix4(), E = new THREE.Euler();
 
@@ -87,7 +87,8 @@ function blurredGift(mats, k, n) {
 export function buildGifts({ Q, times: B }) {
   const box = [0x015c36, 0x02664a, 0x046a38].map((c) => new THREE.MeshPhysicalMaterial({ color: c, metalness: .15, roughness: .44, clearcoat: .25, clearcoatRoughness: .25, envMapIntensity: .55, emissive: c, emissiveIntensity: .12 }));
   const gilt = new THREE.MeshStandardMaterial({ color: 0xffd45e, metalness: .72, roughness: .27, envMapIntensity: 1.7, emissive: 0xc8900f, emissiveIntensity: .3 }), tas = gilt.clone(); tas.side = THREE.DoubleSide;
-  for (const x of [...box, gilt, tas]) x.transparent = true; // sorted together with the dust
+  for (const x of [...box, gilt, tas]) { x.transparent = true; // sorted together with the dust
+    x.onBeforeCompile = (s) => { s.uniforms.uForm = U.uForm; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + VEIL).replace('#include <opaque_fragment>', 'if(vViewPosition.z>uForm.z) diffuseColor.a*=veil(vec4(-vViewPosition,1.)); if(diffuseColor.a<.01) discard;\n#include <opaque_fragment>'); }; } // not visible through the fields
   const mats = { box, gilt, band: tas }, g = new THREE.Group(), jo = [];
   const joy = [[0, .3, .34], [0, 3.6, .3], [1, .5, .4], [1, 2.9, .34], [2, 3.95, .52], [1, 4.9, .36], [2, 1.7, .4], [2, 6, .36]];
   // [y and r on the tree, y and r on the disk, tilt, direction, tilt around x]

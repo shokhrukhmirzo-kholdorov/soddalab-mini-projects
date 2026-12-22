@@ -48,7 +48,8 @@ export function cameraPath(t, eye, aim, wide) {
   if (wide > 0) a.x -= wide * 1.2;
   eye.lerp(a, k); aim.lerp(b, k);
   const h = ease(12.8, 13.8, t); if (h <= 0) return;
-  hK(t, a); hN(t, b); onTrack(a.x, p); eye.lerp(a.set(p.x - a.y, a.z, p.z), h); aim.lerp(b, h);
+  hK(t, a); hN(t, b); b.y += .5 * wide * ease(14.9, 15.8, t) * (1 - ease(16.5, 16.9, t));   // wide screens: the whole greeting board stays in the frame
+  onTrack(a.x, p); eye.lerp(a.set(p.x - a.y, a.z, p.z), h); aim.lerp(b, h);
 }
 
 // the train: how far the center of each carriage is behind the locomotive

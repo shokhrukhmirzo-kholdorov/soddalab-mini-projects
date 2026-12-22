@@ -151,7 +151,7 @@ tickNo = 0; frame(0);
   const el = (n) => document.getElementById(n), L = el('username'), P = el('password'), K = el('signin'), X = el('message');
   const M = LANG === 'uz' ? { empty: 'Ikkala maydonni ham to‘ldiring', ok: 'Xush kelibsiz!' } : { empty: 'Please fill in both fields', ok: 'Welcome!' };
   if (LANG === 'uz') { L.setAttribute('aria-label', 'Login'); P.setAttribute('aria-label', 'Parol'); K.textContent = 'Kirish'; el('note').textContent = 'Namoyish: hech narsa yuborilmaydi va saqlanmaydi'; }
-  let t = +(PR.get('start') || 0), clock = t, old = performance.now(), free = t > WAIT, hover = 0, hoverTarget = 0, shake = 0, avgMs = 16, frames = 0, ceiling = 0, lastUp = 0, calm = 0;
+  let t = +PR.get('start') || 0, clock = t, old = performance.now(), free = t > WAIT, hover = 0, hoverTarget = 0, shake = 0, avgMs = 16, frames = 0, ceiling = 0, lastUp = 0, calm = 0;
   addEventListener('resize', resize);
   addEventListener('pointermove', (e) => { mouse.tx = e.clientX / innerWidth * 2 - 1; mouse.ty = 1 - e.clientY / innerHeight * 2; });
   K.addEventListener('pointerenter', () => { hoverTarget = 1; }); K.addEventListener('pointerleave', () => { hoverTarget = 0; }); K.addEventListener('focus', () => { hoverTarget = 1; }); K.addEventListener('blur', () => { hoverTarget = 0; });
@@ -175,5 +175,5 @@ tickNo = 0; frame(0);
       else if (avgMs < 17.6) { calm += ms; if (calm > 9000 && step > ceiling) { setStep(step - 1); lastUp = clock; frames = 0; calm = 0; } } else calm = 0;
     }
   };
-  requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); y.classList.add('ready'); setTimeout(() => y.remove(), 1000); }); });
+  requestAnimationFrame((n) => { old = n; tick(n); requestAnimationFrame(() => { const y = el('loading'); y.classList.add('ready'); setTimeout(() => { if (!y.classList.contains('error')) y.remove(); }, 1000); }); });
 }

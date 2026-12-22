@@ -15,10 +15,14 @@
   #note { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; white-space: nowrap;
     padding: 6px 14px; border-radius: 99px; background: #0a1030b3; color: #f4e6c8; font: 13px/1.35 Georgia, serif; pointer-events: none; }
   @media (min-width: 700px) { #note { font-size: 17px; padding: 8px 20px; } }
+  /* landscape phones: keep the note off the square */
+  @media (max-height: 500px) and (min-aspect-ratio: 19/10) { #note { left: max(12px, env(safe-area-inset-left)); transform: none; font-size: 11px; padding: 5px 11px; } }
   #message { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px;
     background: radial-gradient(circle at 50% 42%, #24336e, #070b1c 62%); color: #f4e6c8; font: italic 19px/1.3 Georgia, serif; transition: opacity .9s; }
   #loading.ready { opacity: 0; pointer-events: none; }
+  #loading.error { opacity: 1; pointer-events: auto; cursor: pointer; padding: 24px; text-align: center; }
+  #loading.error i { animation: none; opacity: .4; }
   #loading i { width: 92px; height: 92px; background: linear-gradient(135deg, #3f86f0, #1b3fa8 60%, #1fa7b0); clip-path: polygon(50% 0, 63% 19%, 85% 15%, 81% 37%, 100% 50%, 81% 63%, 85% 85%, 63% 81%, 50% 100%, 37% 81%, 15% 85%, 19% 63%, 0 50%, 19% 37%, 15% 15%, 37% 19%); animation: turn 5s linear infinite; will-change: transform; }
   #loading p { margin: 0; }
   @keyframes turn { to { transform: rotate(1turn); } }
@@ -59,12 +63,15 @@
 <div id="message" aria-live="polite"></div>
 <div id="loading" role="status"><i></i><p>Laying the tiles…</p></div>
 <script type="module">
-  if (new URLSearchParams(location.search).get('lang') === 'uz') {
-    document.documentElement.lang = 'uz';
-    document.querySelector('#loading p').textContent = 'Koshinlar terilmoqda…';
-  }
+  const uz = new URLSearchParams(location.search).get('lang') === 'uz', box = document.getElementById('loading');
+  if (uz) { document.documentElement.lang = 'uz'; box.querySelector('p').textContent = 'Koshinlar terilmoqda…'; }
+  const fail = (text) => {
+    if (box.classList.contains('error')) return;
+    box.classList.add('error'); box.querySelector('p').textContent = text; box.onclick = () => location.reload(); document.body.append(box); document.activeElement?.blur();
+  };
+  document.getElementById('stage').addEventListener('webglcontextlost', () => fail(uz ? 'Sahna to‘xtab qoldi. Yangilash uchun bosing.' : 'The scene has stopped. Tap to reload.'));
   // let the loading screen paint before the heavy work starts
-  requestAnimationFrame(() => setTimeout(() => import('./main.js'), 60));
+  requestAnimationFrame(() => setTimeout(() => import('./main.js').catch((e) => { fail(uz ? 'Sahna ochilmadi. Sahifani yangilab ko‘ring.' : 'The scene could not be opened. Please reload the page.'); console.error(e); }), 60));
 </script>
 </body>
 </html>

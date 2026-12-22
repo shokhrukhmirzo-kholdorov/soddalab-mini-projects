@@ -15,7 +15,7 @@ export function globe(Q) {
       ${inner ? `vec3 L=normalize(vL); float y=L.y; vec3 c=mix(vec3(.022,.066,.098),vec3(.004,.018,.036),smoothstep(-.25,.75,y)); c+=vec3(.12,.030,.030)*pow(max(0.,dot(L,normalize(vec3(-.75,.12,-.55)))),4.)*.55; float yu=step(.9975,h1(floor(L.x*90.)+floor(L.y*90.)*7.3))*smoothstep(.2,.7,y); c+=vec3(.5,.7,.8)*yu*.35; float al=.90;` : `
       vec3 n2=(viewMatrix*vec4(N,0.)).xyz; float ro=sqrt(max(0.,1.-nv*nv)), an=atan(n2.y,n2.x); float f=pow(1.-nv,4.6);
       vec3 gold=vec3(1.,.70,.36); vec3 c=gold*(curved(ro,an,.845,.020,2.72,.62)*3.0+curved(ro,an,.905,.008,2.55,.85)*2.0+curved(ro,an,.86,.013,-.12,.55)*2.6+curved(ro,an,.925,.006,.10,.80)*1.0);
-      float glass=curved(ro,an,.66,.050,2.25,.24)*(1.-smoothstep(.012,.0,abs(an-2.25))); c+=vec3(.70,.92,1.)*(glass*.22+curved(ro,an,.80,.008,1.35,.4)*.28+curved(ro,an,.90,.010,-1.9,.35)*.2);
+      float glass=curved(ro,an,.66,.050,2.25,.24)*(1.-smoothstep(.012,.0,abs(an-2.25)))*smoothstep(1.4,2.2,length(cameraPosition-vW)); c+=vec3(.70,.92,1.)*(glass*.22+curved(ro,an,.80,.008,1.35,.4)*.28+curved(ro,an,.90,.010,-1.9,.35)*.2);
       float dark=smoothstep(.885,.950,ro)*smoothstep(.998,.972,ro); float sin1=n1(an*9.+ro*30.)*n1(an*23.-ro*55.); c+=mix(vec3(.10,.42,.50),vec3(1.,.46,.16),smoothstep(.35,-.5,n2.y))*dark*sin1*.85;
       c+=mix(vec3(.16,.42,.52),vec3(1.,.60,.26),smoothstep(.2,-.6,n2.y)+.5*smoothstep(.3,.9,abs(n2.x)))*(smoothstep(.965,.995,ro)*.60+f*.05);
       float al=dark*.56+f*.05;`}
