@@ -10,6 +10,7 @@ Small 3D scenes made with code. They run live in the browser with [three.js](htt
 
 | | Project | Live | Code |
 |---|---|---|---|
+| [![Tashkent](04-tashkent/preview.jpg)](https://lab.soddalab.uz/04-tashkent/) | **04 Tashkent**<br>Light from the TV Tower draws a sign-in form, then 2027 | [Open](https://lab.soddalab.uz/04-tashkent/) | [Folder](04-tashkent/) |
 | [![Samarkand](03-samarkand/preview.jpg)](https://lab.soddalab.uz/03-samarkand/) | **03 Samarkand**<br>Mosaic tiles build a sign-in form, then 2027 | [Open](https://lab.soddalab.uz/03-samarkand/) | [Folder](03-samarkand/) |
 | [![Puppeteer](02-puppeteer/preview.jpg)](https://lab.soddalab.uz/02-puppeteer/) | **02 Puppeteer**<br>A wooden puppet hands you a sign-in form | [Open](https://lab.soddalab.uz/02-puppeteer/) | [Folder](02-puppeteer/) |
 | [![Sakura](01-sakura-glass/preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/) | **01 Sakura**<br>A cherry tree grows on an island at dawn | [Open](https://lab.soddalab.uz/01-sakura-glass/) | [Folder](01-sakura-glass/) |

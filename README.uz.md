@@ -10,6 +10,7 @@ Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzerda [three.js](https://three
 
 | | Loyiha | Jonli | Kod |
 |---|---|---|---|
+| [![Toshkent](04-tashkent/preview.jpg)](https://lab.soddalab.uz/04-tashkent/?lang=uz) | **04 Toshkent**<br>Teleminora nuri kirish formasini, keyin 2027 ni chizadi | [Ochish](https://lab.soddalab.uz/04-tashkent/?lang=uz) | [Papka](04-tashkent/) |
 | [![Samarqand](03-samarkand/preview.jpg)](https://lab.soddalab.uz/03-samarkand/?lang=uz) | **03 Samarqand**<br>Koshin bo‘laklari kirish formasiga, keyin 2027 ga yig‘iladi | [Ochish](https://lab.soddalab.uz/03-samarkand/?lang=uz) | [Papka](03-samarkand/) |
 | [![Qo‘g‘irchoqboz](02-puppeteer/preview.jpg)](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | **02 Qo‘g‘irchoqboz**<br>Yog‘och qo‘g‘irchoq kirish formasini beradi | [Ochish](https://lab.soddalab.uz/02-puppeteer/?lang=uz) | [Papka](02-puppeteer/) |
 | [![Sakura](01-sakura-glass/preview.jpg)](https://lab.soddalab.uz/01-sakura-glass/) | **01 Sakura**<br>Tongda orolda sakura daraxti o‘sib chiqadi | [Ochish](https://lab.soddalab.uz/01-sakura-glass/) | [Papka](01-sakura-glass/) |

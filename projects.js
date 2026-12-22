@@ -1,6 +1,12 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '04-tashkent',
+    preview: 'preview.jpg',
+    title: { en: 'Tashkent', uz: 'Toshkent' },
+    text: { en: 'Light from the TV Tower draws a sign-in form of ice. Sign in and 2027 lights up the sky.', uz: 'Teleminoradan chiqqan nur muzdan kirish formasini chizadi. Kirsangiz, osmonda 2027 yonadi.' },
+  },
+  {
     folder: '03-samarkand',
     preview: 'preview.jpg',
     title: { en: 'Samarkand', uz: 'Samarqand' },
