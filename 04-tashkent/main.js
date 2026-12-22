@@ -50,7 +50,7 @@ runScene({
     return {
       form,
       resize({ w, h, aspect }) {
-        water.resize(w, h); const y = ease(.7, 1.45, aspect); if (Math.abs(k - y) < 1e-4) return; k = y;
+        water.resize(w, h); const y = ease(.7, 1.45, aspect); if (Math.abs(k - y) < 1e-4) return; k = y; shoreG.tree.position.x = lerp(-7.2, -5.1, k);   // portrait: keep the twig tips out of the frame
         formAt.set(lerp(1.8, 6.05, k), lerp(6.05, 7.5, k), lerp(12.95, 12.75, k)); form.group.position.copy(formAt); ribbonsG.build(formAt, k); bokehs.build(formAt, k); shells.resize(k);
         year.group.position.set(lerp(0, 25, k), lerp(45.2, 31.5, k), 0); year.group.scale.setScalar(lerp(7.1, 6.8, k));
       },
@@ -58,7 +58,7 @@ runScene({
       update(s) {
         const t = s.t, c = PATH[0].map((f, i) => lerp(f(t), PATH[1][i](t), k)); camera.position.set(c[0] + .05 * s.wave(3), c[1] + .035 * s.wave(4, 1), c[2]); camera.lookAt(look.set(c[3] + .1 * s.wave(2, 2), c[4], c[5]));
         const late = ease(8, 10.5, t) * (1 - ease(15.4, 17.8, t));
-        skyDome.update(s, late); towerG.update(s, { warm: (1 + .15 * late) * (1 - .45 * ease(2, 3.6, t) * (1 - ease(8.4, 9.8, t))) }); cityG.lamps.update(s, 1 + .25 * late); water.update(s); shoreG.update(s, ease(2.4, 4, t) * (1 - ease(16.6, 17.8, t))); q1.material.uniforms.uC.value.setScalar(.85 * (1 - .85 * ease(2.8, 4, t) * (1 - ease(B + .5, B + 1.4, t)))); q1.update(s); q2.update(s);
+        skyDome.update(s, late); towerG.update(s, { warm: (1 + .15 * late) * (1 - .45 * ease(2, 3.6, t) * (1 - ease(8.4, 9.8, t))) }); cityG.lamps.update(s, 1 + .25 * late); water.update(s); shoreG.update(s); q1.material.uniforms.uC.value.setScalar(.85 * (1 - .85 * ease(2.8, 4, t) * (1 - ease(B + .5, B + 1.4, t)))); q1.update(s); q2.update(s);
         const fade = 1 - ease(B + .35, B + .95, t); form.group.position.set(formAt.x + .02 * s.wave(4), formAt.y + .03 * s.wave(5), formAt.z); form.group.rotation.y = .02 * s.wave(3, 1);
         form.move(s, ease(2.3, 3.3, t) * fade, ease(2.8, 4.1, t) * fade);
         ribbonsG.update(s, { head: ease(1.5, 3.0, t) * 1.07, power: lerp(1.7, .3, ease(4.6, 5.6, t)) * (1 - ease(B - .1, B + .5, t)), swirl: ease(2.5, 3.9, t) * 1.01, fade: lerp(1, .6, ease(4.6, 5.2, t)) * (1 - ease(B + .5, B + 1.4, t)) });
@@ -68,7 +68,7 @@ runScene({
         const ch = shells.update(s); skyDome.u.uFlash.value.copy(ch); water.u.uFlash.value.copy(ch).multiplyScalar(1);
         year.update(s, keys(t, [[11.0, 0], [12.7, 1]]), 1 - ease(16.7, 17.3, t), Math.max(t - 15.3, 0));
         // the greeting floats with the camera
-        camera.updateMatrixWorld(); form.welcomeG.scale.setScalar(4); form.welcomeG.quaternion.copy(camera.quaternion); shoreG.front.update(s, camera, k, ease(10.7, 12.2, t) * (1 - ease(15.6, 16.8, t))); form.welcomeG.position.set(0, lerp(-9.6, -7.6, k), -36).applyMatrix4(camera.matrixWorld);
+        camera.updateMatrixWorld(); form.welcomeG.scale.setScalar(4); form.welcomeG.quaternion.copy(camera.quaternion); form.welcomeG.position.set(0, lerp(-9.6, -7.6, k), -36).applyMatrix4(camera.matrixWorld);
       },
       focus: (t) => Math.exp(keys(t, [[0, Math.log(26)], [1.6, Math.log(30)], [3.0, Math.log(16)], [4.0, Math.log(8.2)], [8.1, Math.log(8.2)], [9, Math.log(36)], [11, Math.log(40)], [12, Math.log(55)], [15, Math.log(70)], [18, Math.log(26)]])),
     };
