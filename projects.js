@@ -1,6 +1,12 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '03-samarkand',
+    preview: 'preview.jpg',
+    title: { en: 'Samarkand', uz: 'Samarqand' },
+    text: { en: 'Mosaic tiles build a sign-in form. Sign in and the great gate opens to 2027.', uz: 'Koshin bo‘laklari kirish formasiga yig‘iladi. Kirsangiz, katta darvoza 2027-yilga ochiladi.' },
+  },
+  {
     folder: '02-puppeteer',
     preview: 'preview.jpg',
     title: { en: 'Puppeteer', uz: 'Qo‘g‘irchoqboz' },

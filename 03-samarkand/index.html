@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samarkand — SoddaLab</title>
+<meta name="description" content="Mosaic tiles build a sign-in form on a snowy Samarkand square, then 2027. Built with code only, three.js.">
+<link rel="icon" href="../assets/logo-mark.svg">
+<style>
+  html, body { margin: 0; height: 100%; background: #070b1c; overflow: hidden; }
+  #stage { display: block; width: 100vw; height: 100vh; touch-action: manipulation; }
+  .overlay { position: fixed; left: 0; top: 0; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; display: none; }
+  .overlay:is(input) { cursor: text; }
+  .overlay:is(button) { cursor: pointer; }
+  #note { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); margin: 0; white-space: nowrap;
+    padding: 6px 14px; border-radius: 99px; background: #0a1030b3; color: #f4e6c8; font: 13px/1.35 Georgia, serif; pointer-events: none; }
+  @media (min-width: 700px) { #note { font-size: 17px; padding: 8px 20px; } }
+  #message { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px;
+    background: radial-gradient(circle at 50% 42%, #24336e, #070b1c 62%); color: #f4e6c8; font: italic 19px/1.3 Georgia, serif; transition: opacity .9s; }
+  #loading.ready { opacity: 0; pointer-events: none; }
+  #loading i { width: 92px; height: 92px; background: linear-gradient(135deg, #3f86f0, #1b3fa8 60%, #1fa7b0); clip-path: polygon(50% 0, 63% 19%, 85% 15%, 81% 37%, 100% 50%, 81% 63%, 85% 85%, 63% 81%, 50% 100%, 37% 81%, 15% 85%, 19% 63%, 0 50%, 19% 37%, 15% 15%, 37% 19%); animation: turn 5s linear infinite; will-change: transform; }
+  #loading p { margin: 0; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<!-- fetch every module at once instead of one level after another -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/TextGeometry.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/FontLoader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+<link rel="preload" as="fetch" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/fonts/gentilis_bold.typeface.json" crossorigin>
+<link rel="modulepreload" href="./main.js">
+<link rel="modulepreload" href="./utils.js">
+<link rel="modulepreload" href="./square.js">
+<link rel="modulepreload" href="./tiles.js">
+<link rel="modulepreload" href="./sparks.js">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<input id="username" class="overlay" type="text" maxlength="18" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Username">
+<input id="password" class="overlay" type="password" maxlength="18" autocomplete="off" aria-label="Password">
+<button id="signin" class="overlay" type="button">Sign in</button>
+<p id="note">Demo: nothing is sent or stored</p>
+<div id="message" aria-live="polite"></div>
+<div id="loading" role="status"><i></i><p>Laying the tiles…</p></div>
+<script type="module">
+  if (new URLSearchParams(location.search).get('lang') === 'uz') {
+    document.documentElement.lang = 'uz';
+    document.querySelector('#loading p').textContent = 'Koshinlar terilmoqda…';
+  }
+  // let the loading screen paint before the heavy work starts
+  requestAnimationFrame(() => setTimeout(() => import('./main.js'), 60));
+</script>
+</body>
+</html>
