@@ -50,7 +50,7 @@ runScene({
     return {
       form,
       resize({ w, h, aspect }) {
-        water.resize(w, h); const y = ease(.7, 1.45, aspect); if (Math.abs(k - y) < 1e-4) return; k = y; shoreG.tree.position.x = lerp(-9.5, -5.1, ease(1.1, 1.45, aspect));   // shown only in wide frames, where the trunk fits too
+        water.resize(w, h); const y = ease(.7, 1.45, aspect); if (Math.abs(k - y) < 1e-4) return; k = y; shoreG.tree.position.x = lerp(-13, -5.1, ease(1.1, 1.45, aspect));   // shown only in wide frames, where the trunk fits too
         formAt.set(lerp(1.8, 6.05, k), lerp(6.05, 7.5, k), lerp(12.95, 12.75, k)); form.group.position.copy(formAt); ribbonsG.build(formAt, k); bokehs.build(formAt, k); shells.resize(k);
         year.group.position.set(lerp(0, 25, k), lerp(45.2, 31.5, k), 0); year.group.scale.setScalar(lerp(7.1, 6.8, k));
       },
