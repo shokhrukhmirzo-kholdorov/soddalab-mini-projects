@@ -6,7 +6,7 @@
 
 **[Open it live](https://lab.soddalab.uz/02-puppeteer/)**
 
-A wooden snowman puppet dances on a small stage, pulls a rope and lowers a sign-in form for you. Fill it in and press **Sign in**: the strings snap, the curtain opens on a snowy New Year night, and the puppet waves on its own. There are no 3D models or image files; everything is generated in code.
+A wooden snowman puppet dances on a small stage, pulls a rope and lowers a sign-in form for you. Fill it in and press **Sign in**: the strings snap, the curtain opens on a snowy New Year night, a welcome sign comes down on its chains, and the puppet waves on its own. There are no 3D models or image files; everything is generated in code.
 
 This is a demo form. What you type is not sent or stored anywhere, but please don't use a real password.
 

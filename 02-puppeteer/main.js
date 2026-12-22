@@ -227,7 +227,7 @@ function frame(t, clock = t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL; clockNow = clock;
   const val = user;
   const th = boardState(t); const hover = user.hover;
-  BOARDS.update({ ...th, hover: hover }); BOARDS.g0.updateMatrixWorld(true);
+  BOARDS.update({ ...th, hover: hover }); BOARDS.g0.updateMatrixWorld(true); BOARDS.welcome(t);
   BOARDS.fields.forEach((m, i) => { const text = i ? val.p : val.l, focused = i === val.f; m.draw(i ? '•'.repeat(text.length) : text, focused ? (clock * 1.6 % 1 < .55 ? 1 : 0) : 0, focused ? 1 : 0); });
   BOARDS.button.g.getWorldPosition(_a);
   // gaze

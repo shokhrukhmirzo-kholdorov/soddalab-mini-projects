@@ -6,7 +6,7 @@
 
 **[Jonli ochish](https://lab.soddalab.uz/02-puppeteer/?lang=uz)**
 
-Kichik sahnada yog‘och qorbobo qo‘g‘irchoq raqsga tushadi, arqonni tortadi va sizga kirish formasini tushirib beradi. Formani to‘ldirib, **Kirish** tugmasini bosing: iplar uziladi, parda ochilib qorli Yangi yil kechasi ko‘rinadi, qo‘g‘irchoq esa endi o‘zi qo‘l silkiydi. 3D model ham, rasm fayli ham yo‘q, hammasi kod bilan yaratilgan.
+Kichik sahnada yog‘och qorbobo qo‘g‘irchoq raqsga tushadi, arqonni tortadi va sizga kirish formasini tushirib beradi. Formani to‘ldirib, **Kirish** tugmasini bosing: iplar uziladi, parda ochilib qorli Yangi yil kechasi ko‘rinadi, tepadan zanjirli “Xush kelibsiz!” lavhasi tushadi, qo‘g‘irchoq esa endi o‘zi qo‘l silkiydi. 3D model ham, rasm fayli ham yo‘q, hammasi kod bilan yaratilgan.
 
 Bu namoyish formasi. Yozganlaringiz hech qayerga yuborilmaydi va saqlanmaydi, lekin baribir haqiqiy parolingizni yozmang.
 

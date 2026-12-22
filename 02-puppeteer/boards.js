@@ -1,7 +1,7 @@
 // Hanging boards: username and password fields, velvet button, chains
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { pattern, wood } from './utils.js';
+import { pattern, wood, ease } from './utils.js';
 import { scroll, velvet } from './stage.js';
 
 export const TX = -.72, TW = 3.3, TH = .98, TOP = 10.2, ROWS = [5.72, 4.46, 3.3];
@@ -62,9 +62,9 @@ export function buildBoards(scene, { goldMat }, { lang = 'en', sharp = 1 } = {})
       x.fillStyle = '#5c3315'; x.fillRect(344, 84, 5, 216);
       x.textBaseline = 'middle'; let u = 0; const X0 = 404;
       if (text) {
-        if (i) { x.fillStyle = '#3a1a08'; const n = text.length, s = Math.min(68, 1010 / n); for (let j = 0; j < n; j++) { x.beginPath(); x.arc(X0 + 22 + j * s, 194, Math.min(21, s * .36), 0, 7); x.fill(); } u = n * s; }
-        else { x.fillStyle = '#3a1a08'; let f = 158; x.font = `${f}px ${FONT}`; u = x.measureText(text).width; if (u > 1020) { f *= 1020 / u; x.font = `${f}px ${FONT}`; u = 1020; } x.fillText(text, X0, 198); }
-      } else { x.fillStyle = cursor === 2 ? '#8d6a42' : '#5a3214'; x.font = `158px ${FONT}`; x.globalAlpha = focused > .5 ? .55 : 1; x.fillText(LABELS[i], X0 + (focused > .5 ? 12 : 0), 198); x.globalAlpha = 1; }
+        if (i) { x.fillStyle = '#2a1004'; const n = text.length, s = Math.min(68, 1010 / n); for (let j = 0; j < n; j++) { x.beginPath(); x.arc(X0 + 22 + j * s, 194, Math.min(27, s * .39), 0, 7); x.fill(); } u = n * s; }
+        else { x.fillStyle = '#2a1004'; let f = 192; x.font = `bold ${f}px ${FONT}`; u = x.measureText(text).width; if (u > 1020) { f *= 1020 / u; x.font = `bold ${f}px ${FONT}`; u = 1020; } x.fillText(text, X0, 198); }
+      } else { x.fillStyle = cursor === 2 ? '#7a5630' : '#43200a'; x.font = `bold 192px ${FONT}`; x.globalAlpha = focused > .5 ? .55 : 1; x.fillText(LABELS[i], X0 + (focused > .5 ? 12 : 0), 198); x.globalAlpha = 1; }
       if (cursor === 1) { x.fillStyle = '#a3260f'; x.fillRect(X0 + u + 8, 108, 9, 172); }
       t.needsUpdate = true;
     }
@@ -82,11 +82,23 @@ export function buildBoards(scene, { goldMat }, { lang = 'en', sharp = 1 } = {})
     const a = new THREE.CanvasTexture(c); a.anisotropy = 8;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(TW2 - .3, (TW2 - .3) * 288 / 1024), new THREE.MeshStandardMaterial({ color: 0xffc865, metalness: .55, roughness: .38, alphaMap: a, transparent: true, emissive: 0xffb040, emissiveIntensity: .32 })); m.position.z = .116; pad.add(m); }
 
+  // ---- welcome sign: same style as the button, comes down on chains after sign-in ----
+  const sign = new THREE.Group(), SW = 3.5, SH = 1.0, SY = 6.5; sign.position.set(.12, SY, .8); sign.visible = false; scene.add(sign);
+  sign.add(frame(SW, SH, .11, .14, goldMat)); { const m = frame(SW - .23, SH - .23, .02, .04, goldMat); m.position.z = .075; sign.add(m); } sign.add(corners(SW + .04, SH + .04)); chain(sign, [-1.3, 1.3], 6, SH / 2);
+  const sm = velvet(0xa30f16, new THREE.Color(1, .3, .22)); sm.emissive = new THREE.Color(0x5a0505); sm.emissiveIntensity = .55; { const p = new THREE.Mesh(new RoundedBoxGeometry(SW - .2, SH - .2, .14, 6, .06), sm); p.castShadow = p.receiveShadow = true; sign.add(p); }
+  { const c = document.createElement('canvas'); c.width = 1536 * sharp; c.height = 384 * sharp; const x = c.getContext('2d'); x.scale(sharp, sharp); x.fillStyle = '#000'; x.fillRect(0, 0, 1536, 384); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const s = lang === 'uz' ? 'Xush kelibsiz!' : 'Welcome!'; let f = 230; x.font = `bold ${f}px ${FONT}`; f *= Math.min(1, 1440 / x.measureText(s).width); x.font = `bold ${f}px ${FONT}`; x.fillText(s, 768, 196);
+    const a = new THREE.CanvasTexture(c); a.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(SW - .34, (SW - .34) / 4), new THREE.MeshStandardMaterial({ color: 0xffd27a, metalness: .3, roughness: .4, alphaMap: a, transparent: true, emissive: 0xffbe5a, emissiveIntensity: .62 })); m.position.z = .085; sign.add(m); }
+  function welcome(t) {   // drops, swings a little, lifts away before the curtain closes
+    sign.visible = t > 13.7 && t < 18.75; if (!sign.visible) return;
+    const u = t - 14.45, q = ease(13.7, 14.45, t), k = ease(17.75, 18.7, t); sign.position.y = SY + 5 * (1 - q) + 5 * k * k + (u > 0 ? -.16 * Math.exp(-4 * u) * Math.sin(u * 13) : 0);
+    const v = Math.max(0, t - 14.2); sign.rotation.set(.03 * Math.exp(-1.2 * v) * Math.sin(v * 5), 0, .045 * Math.exp(-.9 * v) * Math.sin(v * 5.4) + .006 * Math.sin(v * 2.1));
+  }
 
   // d: { drop (height offset), a: [b0, b1, b2] (z angles), e (x angle), pressed 0..1, hover 0..1 }
   function update(d) {
     g0.visible = d.drop < 8.6; g0.position.y = TOP + d.drop; g0.rotation.set(d.e, 0, d.a[0]); g1.rotation.set(-d.e * 1.6, 0, d.a[1]); g2.rotation.set(d.e * 1.2, 0, d.a[2]);
     pad.position.z = .06 - .085 * d.pressed; bm.emissiveIntensity = .5 * d.hover + 1.2 * d.pressed; pad.scale.setScalar(1 + .015 * d.hover);
   }
-  return { update, fields, button: { g: tg, w: TW2, h: TH2 }, g0 };
+  return { update, welcome, fields, button: { g: tg, w: TW2, h: TH2 }, g0 };
 }
