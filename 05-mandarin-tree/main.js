@@ -80,7 +80,7 @@ await runScene({
       },
       focus: (t, s) => s && s.mark ? s.mark : mark,
       onClick: () => true,
-      resize({ px, aspect }) { ak.resize(px, aspect, Q.mirror); },
+      resize({ px, aspect }) { ak.resize(px, aspect, Q.mirror); mz.sides.visible = aspect > 1.8; },
       drawMirror(r, camera) { ak.draw(r, scene, camera); },
     };
   },

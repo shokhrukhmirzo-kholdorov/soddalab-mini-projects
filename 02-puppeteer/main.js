@@ -174,6 +174,9 @@ const _a = new THREE.Vector3(), _b = new THREE.Vector3();
 const CAM = (t) => ({ z: keys(t, [[0, 15.6], [3.4, 15.9], [5.8, 18], [9, 17.7], [12.1, 16.6], [13.5, 18.2], [16.6, 17.1], [18.6, 17.8], [22, 15.6]]),
   y: keys(t, [[0, 4.35], [3.4, 4.35], [5.8, 4.4], [12.1, 4.3], [13.5, 4.65], [16.6, 4.35], [22, 4.35]]), x: keys(t, [[0, 0], [12.1, 0], [13.5, .25], [17, .15], [19.5, 0], [22, 0]]) });
 
+// landscape phones: the frame is low, so move closer to the boards and the puppet (z: zoom, y: centre shift)
+const CLOSE = (t) => ({ z: keys(t, [[0, 1.14], [5.4, 1.14], [8.4, 1.72], [12.3, 1.72], [14, 1.4], [17.6, 1.4], [19.8, 1.14], [22, 1.14]]), y: keys(t, [[0, -.05], [5.4, -.05], [8.4, -.68], [12.3, -.68], [14, -.55], [17.6, -.55], [19.8, -.05], [22, -.05]]) });
+
 // ---- image pipeline ----
 const sceneRT = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.ms });
 sceneRT.depthTexture = new THREE.DepthTexture(1, 1, THREE.FloatType);
@@ -204,7 +207,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .26, .5, 2.6);
 composer.addPass(new ShaderPass(dofMat, 'none')); composer.addPass(bloom); composer.addPass(new OutputPass()); composer.addPass(new ShaderPass(gradeMat));
 
 // ---- size ----
-let pxScale = 1, kw = 1, kh = 1, dprNow = Q.dpr, step = 0, tickNo = 0;
+let lowWide = false, baseTg = 1, pxScale = 1, kw = 1, kh = 1, dprNow = Q.dpr, step = 0, tickNo = 0;
 function setStep(n) {
   step = n; const L = STEPS[n], ms = Math.min(L.ms, Q.ms), dof = Math.min(L.dof, Q.ndof);
   if (sceneRT.samples !== ms) { sceneRT.dispose(); sceneRT.samples = ms; }
@@ -216,7 +219,7 @@ function resize() {
   const w = Math.floor(kw * dprNow), h = Math.floor(kh * dprNow); sceneRT.setSize(w, h); composer.setPixelRatio(dprNow); composer.setSize(kw, kh);
   S.mirrorRT.setSize(Math.floor(w * Q.mirror), Math.floor(h * Q.mirror)); camera.aspect = A;
   const tg = Math.max(3.1 / 18 / A, Math.tan(17 * Math.PI / 180));
-  camera.fov = 2 * Math.atan(tg) * 180 / Math.PI; camera.updateProjectionMatrix(); pxScale = h / (2 * tg);
+  camera.fov = 2 * Math.atan(tg) * 180 / Math.PI; camera.zoom = 1; camera.updateProjectionMatrix(); pxScale = h / (2 * tg); baseTg = tg; lowWide = kh <= 500 && A >= 1.9;
   dofMat.uniforms.uRes.value.set(w, h); dofMat.uniforms.uMaxR.value = .007 * h; dofMat.uniforms.uA.value = 7 * .007 * h; gradeMat.uniforms.uRes.value.set(w, h); gradeMat.uniforms.uSharp.value = CHOICE === 'cinema' ? 0 : dprNow < Math.min(devicePixelRatio, 2) - .02 ? .16 : step > 1 ? .08 : 0;
 }
 
@@ -225,6 +228,7 @@ const look = { nx: -.6, ny: .2, joy: 0 };
 let headShake = 0;
 function frame(t, clock = t) {
   t = ((t % TOTAL) + TOTAL) % TOTAL; clockNow = clock;
+  const near = lowWide ? CLOSE(t) : null; if (near) { camera.zoom = near.z; camera.updateProjectionMatrix(); pxScale = kh * dprNow * near.z / (2 * baseTg); }
   const val = user;
   const th = boardState(t); const hover = user.hover;
   BOARDS.update({ ...th, hover: hover }); BOARDS.g0.updateMatrixWorld(true); BOARDS.welcome(t);
@@ -258,7 +262,7 @@ function frame(t, clock = t) {
   sparksClick.center.set(_a.x + .3, _a.y, _a.z + .35); sparksClick.update(t - CLICK, pxScale);
   sparksCut.center.set(p.x, 4.6 + p.y, p.z + .3); sparksCut.update(t - 12.4, pxScale); sparksJoin.center.set(p.x, 4.6 + p.y, p.z + .3); sparksJoin.update(t - 19.62, pxScale);
   // camera
-  const c = CAM(t), nx = mouse.x * .55, ny = mouse.y * .3; camera.position.set(c.x + .1 * amb(2) + nx, c.y + .3 + .06 * amb(3, 1) + ny, c.z + .08 * amb(2, 2)); camera.lookAt(c.x * .8 + .02 * amb(3), c.y + .02 * amb(2, 1), 0); camera.updateMatrixWorld();
+  const c = CAM(t); if (near) c.y += near.y; const nx = mouse.x * .55, ny = mouse.y * .3; camera.position.set(c.x + .1 * amb(2) + nx, c.y + .3 + .06 * amb(3, 1) + ny, c.z + .08 * amb(2, 2)); camera.lookAt(c.x * .8 + .02 * amb(3), c.y + .02 * amb(2, 1), 0); camera.updateMatrixWorld();
   dofMat.uniforms.uFocus.value = camera.position.z - lerp(.3, .8, ease(12.6, 13.6, t) * (1 - ease(18, 20, t)));
   gradeMat.uniforms.uFrame.value = Math.round(clock * 60) % 997;
   if (tickNo++ % STEPS[step].every === 0) { renderer.shadowMap.needsUpdate = true; S.drawMirror(renderer, camera); }

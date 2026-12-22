@@ -23,7 +23,11 @@ export function backdrop() {
   // blur: scaled down and up again several times
   let a = c; for (const w of [700, 350, 200, 350, 700]) { const b = document.createElement('canvas'); b.width = w; b.height = Math.round(w * H / W); const y = b.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(a, 0, 0, b.width, b.height); a = b; }
   const t = new THREE.CanvasTexture(a); t.colorSpace = THREE.SRGBColorSpace;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(.80, .78, .80), fog: false })); m.position.set(0, 4, -13); return m;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(40, 26), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(.80, .78, .80), fog: false })); m.position.set(0, 4, -13);
+  // windows wider than 16:9: mirrored continuations beyond the edges of the picture
+  m.sides = new THREE.Group(); m.sides.visible = false; m.add(m.sides);
+  for (const s of [-1, 1]) { const g = new THREE.PlaneGeometry(14, 26), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, s < 0 ? (1 - uv.getX(i)) * .35 : 1 - uv.getX(i) * .35); const side = new THREE.Mesh(g, m.material); side.position.x = s * 27; m.sides.add(side); }
+  return m;
 }
 // bokeh circles: strings of lights and windows
 export function bokeh(Q) {
