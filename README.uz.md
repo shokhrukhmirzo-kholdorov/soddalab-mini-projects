@@ -10,6 +10,7 @@ Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzerda [three.js](https://three
 
 | | Loyiha | Jonli | Kod |
 |---|---|---|---|
+| [![Xiva](10-khiva/preview.jpg)](https://lab.soddalab.uz/10-khiva/?lang=uz) | **10 Xiva**<br>Qumga chizilgan chiziqdan qadimiy Xiva o‘sib chiqadi | [Ochish](https://lab.soddalab.uz/10-khiva/?lang=uz) | [Papka](10-khiva/) |
 | [![Muzlab qolgan vaqt](09-frozen-clock/preview.jpg)](https://lab.soddalab.uz/09-frozen-clock/?lang=uz) | **09 Muzlab qolgan vaqt**<br>Soat 11:58 da muzlab qolgan. Kirsangiz, Yangi yil boshlanadi | [Ochish](https://lab.soddalab.uz/09-frozen-clock/?lang=uz) | [Papka](09-frozen-clock/) |
 | [![Shisha shar](08-snow-globe/preview.jpg)](https://lab.soddalab.uz/08-snow-globe/?lang=uz) | **08 Shisha shar**<br>Shisha shar ichidagi qor kirish formasini chizadi. Kirsangiz, qishloqqa sho‘ng‘iysiz | [Ochish](https://lab.soddalab.uz/08-snow-globe/?lang=uz) | [Papka](08-snow-globe/) |
 | [![Galaktik archa](07-galaxy-tree/preview.jpg)](https://lab.soddalab.uz/07-galaxy-tree/?lang=uz) | **07 Galaktik archa**<br>Galaktika archaga aylanadi. Kirsangiz, giperfazoga otiladi | [Ochish](https://lab.soddalab.uz/07-galaxy-tree/?lang=uz) | [Papka](07-galaxy-tree/) |

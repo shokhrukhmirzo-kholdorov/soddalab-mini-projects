@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khiva — SoddaLab</title>
+<meta name="description" content="A finger draws a line in the desert. It becomes a city plan, the plan grows into old Khiva, and the wind turns it back into sand. Built with code only, three.js.">
+<link rel="icon" href="../assets/logo-mark.svg">
+<style>
+  html, body { margin: 0; height: 100%; background: #2a1208; overflow: hidden; }
+  #stage { display: block; width: 100vw; height: 100vh; touch-action: manipulation; }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px;
+    background: radial-gradient(circle at 50% 42%, #7a3a16, #2a1208 62%); color: #ffe6c4; font: italic 19px/1.3 Georgia, serif; transition: opacity .9s; }
+  #loading.ready { opacity: 0; pointer-events: none; }
+  #loading.error { cursor: pointer; padding: 24px; text-align: center; }
+  #loading i { width: 92px; height: 92px; background: repeating-radial-gradient(circle, #ffb04a 0 3px, #7a3a16 3px 14px); border-radius: 50%; animation: turn 5s linear infinite; will-change: transform; }
+  #loading p { margin: 0; }
+  @keyframes turn { to { transform: rotate(1turn); } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<!-- fetch every module at once instead of one level after another -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/LuminosityHighPassShader.js" crossorigin>
+<link rel="modulepreload" href="./main.js">
+<link rel="modulepreload" href="./engine.js">
+<link rel="modulepreload" href="./utils.js">
+<link rel="modulepreload" href="./city.js">
+<link rel="modulepreload" href="./desert.js">
+<link rel="modulepreload" href="./particles.js">
+<link rel="modulepreload" href="./plan.js">
+<link rel="modulepreload" href="./tiles.js">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="loading" role="status"><i></i><p>Drawing in the sand…</p></div>
+<script type="module">
+  if (new URLSearchParams(location.search).get('lang') === 'uz') {
+    document.documentElement.lang = 'uz';
+    document.querySelector('#loading p').textContent = 'Qumda chizilmoqda…';
+  }
+  // let the loading screen paint before the heavy work starts
+  requestAnimationFrame(() => setTimeout(() => import('./main.js'), 60));
+</script>
+</body>
+</html>

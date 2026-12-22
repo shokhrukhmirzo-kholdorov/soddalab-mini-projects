@@ -10,6 +10,7 @@ Small 3D scenes made with code. They run live in the browser with [three.js](htt
 
 | | Project | Live | Code |
 |---|---|---|---|
+| [![Khiva](10-khiva/preview.jpg)](https://lab.soddalab.uz/10-khiva/) | **10 Khiva**<br>A line drawn in the sand grows into the old city of Khiva | [Open](https://lab.soddalab.uz/10-khiva/) | [Folder](10-khiva/) |
 | [![Frozen Clock](09-frozen-clock/preview.jpg)](https://lab.soddalab.uz/09-frozen-clock/) | **09 Frozen Clock**<br>A clock is frozen at 11:58. Sign in and the New Year begins | [Open](https://lab.soddalab.uz/09-frozen-clock/) | [Folder](09-frozen-clock/) |
 | [![Snow Globe](08-snow-globe/preview.jpg)](https://lab.soddalab.uz/08-snow-globe/) | **08 Snow Globe**<br>Snow in a glass globe draws a sign-in form. Sign in and dive into the village | [Open](https://lab.soddalab.uz/08-snow-globe/) | [Folder](08-snow-globe/) |
 | [![Galaxy Tree](07-galaxy-tree/preview.jpg)](https://lab.soddalab.uz/07-galaxy-tree/) | **07 Galaxy Tree**<br>A galaxy gathers into a New Year tree. Sign in and it bursts into hyperspace | [Open](https://lab.soddalab.uz/07-galaxy-tree/) | [Folder](07-galaxy-tree/) |

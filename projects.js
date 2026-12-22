@@ -1,6 +1,12 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '10-khiva',
+    preview: 'preview.jpg',
+    title: { en: 'Khiva', uz: 'Xiva' },
+    text: { en: 'A line drawn in the sand grows into the old city of Khiva.', uz: 'Qumga chizilgan chiziqdan qadimiy Xiva o‘sib chiqadi.' },
+  },
+  {
     folder: '09-frozen-clock',
     preview: 'preview.jpg',
     title: { en: 'Frozen Clock', uz: 'Muzlab qolgan vaqt' },
