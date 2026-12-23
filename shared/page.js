@@ -15,7 +15,8 @@
   const box = add(body, 'div', { id: 'loading', role: 'status' }), words = (D.loading || 'Preparing the scene…|Sahna tayyorlanmoqda…').split('|'); add(box, 'i'); add(box, 'p', {}, uz ? words[1] || words[0] : words[0]);
   // let the loading screen paint before the heavy work starts
   requestAnimationFrame(() => setTimeout(() => import(scene).catch((e) => {
-    if (!window.__error) {   // a file did not load: the engine could not show its own message
+    if (!window.__error) {   // a file did not load: try again once, then show a message (the engine could not show its own)
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') { location.reload(); return; }
       window.__error = String(e && e.message || e); box.className = 'error'; box.textContent = uz ? 'Sahna ochilmadi. Sahifani yangilang.' : 'The scene could not be opened. Please reload the page.'; box.onclick = () => location.reload();
     }
     throw e;
