@@ -1,0 +1,70 @@
+:root { --background: #05070f; --bright: #142350; --text: #e6ebfb; --mark: #4aa3ff; }
+#stage { touch-action: none; }
+#loading { font: 500 17px/1.3 "Segoe UI", system-ui, sans-serif; }
+#work { --m-background: 11 16 32; --m-head: 17 24 49; --m-draw: 37 48 90; --m-text: 230 235 251; --m-soft: 140 154 196; --m-keys: 127 176 255; --m-line: 143 224 192; --m-amount: 255 193 138; --m-fun: 182 200 255; --m-comment: 135 149 189; --m-accent: 74 163 255; --m-chosen: 28 43 87;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; --fontBase: 16px; --lineHeight: 1.62;
+  position: fixed; left: 0; right: 0; top: 0; height: 100%; pointer-events: none; color: rgb(var(--m-text)); font: 14px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+#work button, #work input, #work textarea { font: inherit; color: inherit; }
+#work :focus-visible { outline: 2px solid rgb(var(--m-accent)); outline-offset: -2px; }
+.editor { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); width: 540px; height: min(600px, calc(100% - 64px)); display: flex; flex-direction: column; pointer-events: auto; overflow: hidden;
+  background: rgb(var(--m-background) / .955); border: 1px solid rgb(var(--m-draw)); border-radius: 10px; box-shadow: 0 24px 60px #0009; }
+.head { flex: none; display: flex; align-items: stretch; height: 46px; background: rgb(var(--m-head)); border-bottom: 1px solid rgb(var(--m-draw)); }
+.file { margin: 0; padding: 0 18px; display: flex; align-items: center; font: 600 14px/1 var(--mono); background: rgb(var(--m-background)); border-right: 1px solid rgb(var(--m-draw)); box-shadow: inset 0 2px rgb(var(--m-accent)); }
+.open { margin-left: auto; min-height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 12px; border: 0; background: none; cursor: pointer; font-weight: 600 !important; }
+.open:hover { background: rgb(var(--m-chosen)); }
+kbd { font: 600 12px/1 var(--mono); padding: 5px 7px; border-radius: 4px; background: rgb(var(--m-chosen)); color: rgb(var(--m-text)); border: 1px solid rgb(var(--m-draw)); }
+.code { position: relative; flex: 1; min-height: 0; overflow: hidden; font: 400 var(--fontBase)/var(--lineHeight) var(--mono); --left: 3.6em; }
+.code.noNumbers { --left: 1em; }
+.code textarea, .code pre { position: absolute; inset: 0; margin: 0; padding: 12px 10px 12px var(--left); border: 0; box-sizing: border-box; font: inherit !important; white-space: pre; tab-size: 2; letter-spacing: 0; }
+.code textarea { color: transparent !important; background: none; caret-color: transparent; resize: none; overflow: auto; outline-offset: -3px; }
+#work .code textarea:focus-visible, #work .search input:focus-visible { outline-width: 1px; outline-offset: -1px; outline-color: rgb(var(--m-accent) / .8); }
+.code textarea::selection { background: rgb(var(--m-accent) / .38); color: transparent; }
+.code pre { pointer-events: none; will-change: transform; overflow: visible; }
+.code .num { position: absolute; left: 0; top: 12px; width: 2.6em; text-align: right; color: rgb(var(--m-soft)); white-space: pre; pointer-events: none; }
+.code.noNumbers .num { display: none; }
+.code .current { position: absolute; left: 0; right: 0; top: 12px; height: calc(var(--fontBase) * var(--lineHeight)); background: rgb(var(--m-chosen) / .6); pointer-events: none; }
+.code .caret, .search .caret { position: absolute; width: 2px; background: rgb(var(--m-accent)); pointer-events: none; }
+.code .caret { left: var(--left); top: 12px; height: calc(var(--fontBase) * var(--lineHeight)); }
+.code canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.t-keys { color: rgb(var(--m-keys)); } .t-line { color: rgb(var(--m-line)); } .t-amount { color: rgb(var(--m-amount)); } .t-fun { color: rgb(var(--m-fun)); } .t-comment { color: rgb(var(--m-comment)); }
+.state { flex: none; display: flex; justify-content: space-between; gap: 12px; padding: 0 16px; height: 34px; align-items: center; background: rgb(var(--m-head)); border-top: 1px solid rgb(var(--m-draw)); font-size: 13px; color: rgb(var(--m-text)); white-space: nowrap; }
+.state b { font-weight: 600; color: rgb(var(--m-accent)); }
+/* command palette: opens from a thin slit */
+.pane { position: absolute; left: 14px; right: 14px; top: 10px; max-height: calc(100% - 20px); display: flex; flex-direction: column; overflow: hidden; background: rgb(var(--m-head)); border: 1px solid rgb(var(--m-accent) / .75); border-radius: 8px; box-shadow: 0 18px 44px #000a; will-change: clip-path; }
+.search { position: relative; flex: none; display: flex; align-items: center; border-bottom: 1px solid rgb(var(--m-draw)); font: 500 17px/1 var(--mono); }
+.search input { width: 100%; height: 48px; padding: 0 16px; border: 0; background: none; box-sizing: border-box; border-radius: 0; }
+.search input::placeholder { color: rgb(var(--m-soft)); opacity: 1; }
+.search .caret { left: 16px; top: 13px; height: 22px; }
+.list { margin: 0; padding: 4px; list-style: none; overflow: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(var(--m-draw)) transparent; }
+.list li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 5px; cursor: pointer; font-size: 15px; }
+.list li[aria-selected=true] { background: rgb(var(--m-chosen)); box-shadow: inset 3px 0 rgb(var(--m-accent)); }
+.list li mark { background: none; color: rgb(var(--m-accent)); font-weight: 700; }
+.list i { flex: none; width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgb(var(--m-draw)); display: grid; place-items: center; font: 600 13px/1 var(--mono); }
+.list small { margin-left: auto; font-size: 12px; color: rgb(var(--m-soft)); white-space: nowrap; }
+.list .empty-list { cursor: default; color: rgb(var(--m-soft)); }
+.action { flex: none; display: flex; border-top: 1px solid rgb(var(--m-draw)); }
+.action button { flex: 1; min-height: 46px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
+.action button + button { border-left: 1px solid rgb(var(--m-draw)); }
+.action button:hover:not(:disabled) { background: rgb(var(--m-chosen)); }
+.action button:disabled { color: rgb(var(--m-soft)); cursor: default; }
+.tip { position: absolute; margin: 0; left: calc(50% + 286px); transform: translateX(-50%); bottom: 26px; padding: 9px 16px; border-radius: 6px; background: rgb(var(--m-background) / .93); border: 1px solid rgb(var(--m-draw)); font-size: 15px; font-weight: 600; text-align: center; white-space: nowrap; }
+@media (min-width: 561px) and (max-width: 1180px) and (min-aspect-ratio: 1/1) {
+  .editor { left: 12px; width: 43%; height: calc(100% - 24px); } .tip { left: calc(71.5% + 3px); font-size: 14px; }
+  #work { --fontBase: 14px; }
+}
+@media (min-width: 561px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .editor { left: max(8px, env(safe-area-inset-left)); height: calc(100% - 16px); width: 44%; } .head { height: 44px; } .state { height: 28px; font-size: 12px; padding: 0 10px; }
+  #work { --fontBase: 13px; --lineHeight: 1.5; } .pane { left: 6px; right: 6px; top: 4px; max-height: calc(100% - 8px); } .search input { height: 44px; } .search .caret { top: 11px; } .action button { min-height: 44px; }
+  .tip { bottom: 10px; font-size: 13px; padding: 7px 12px; } .open kbd { display: none; }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 560px) {
+  .editor { left: 10px; right: 10px; top: max(10px, env(safe-area-inset-top)); transform: none; width: auto; height: 44%; max-height: 430px; }
+  #work { --fontBase: 13.5px; --lineHeight: 1.55; } .code { --left: 2.9em; } .code .num { width: 2em; } .pane { left: 6px; right: 6px; top: 5px; max-height: calc(100% - 10px); }
+  .tip { left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); font-size: 14px; max-width: calc(100vw - 24px); box-sizing: border-box; white-space: normal; width: max-content; }
+  .state { height: 32px; }
+}
+/* the system keyboard is open: the search and the results fit into the remaining space */
+@media (max-aspect-ratio: 1/1), (max-width: 560px) { .keyboard .editor { height: max(44%, min(330px, 100% - 20px)); max-height: none; } .keyboard .tip { bottom: 10px; } }
+@media (max-width: 560px) and (max-height: 440px) { .keyboard .tip { display: none; } }
+@media (min-width: 561px) and (max-height: 480px) and (min-aspect-ratio: 1/1) { .keyboard .editor { top: 4px; transform: none; height: calc(100% - 8px); } .keyboard .pane { top: 1px; max-height: calc(100% - 2px); } .keyboard .action, .keyboard .state { display: none; } }
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) { .editor { left: 8%; right: 8%; } #work { --fontBase: 17px; } }

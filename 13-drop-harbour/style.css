@@ -1,0 +1,159 @@
+/* Port in a drop: the dispatch panel */
+:root {
+  --background: #04100f; --bright: #0f3f3f; --text: #dff1ee; --mark: #ff9a45;
+  --ink: #071718; --layer: #0c2224; --line: #21403f; --white: #eef7f4; --soft: #9fbab6; --yellow: #ff8f3a;
+  --din: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Avenir Next Condensed", "Segoe UI", system-ui, sans-serif;
+  --plain: "Segoe UI", "Inter", Roboto, "Helvetica Neue", system-ui, sans-serif;
+}
+#loading { font: 500 18px/1.35 var(--plain); }
+#port { position: fixed; inset: 0; pointer-events: none; color: var(--white); font: 400 15px/1.3 var(--plain); -webkit-tap-highlight-color: transparent; }
+#port :is(h1, h2, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+#port button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; pointer-events: auto; text-align: left; touch-action: manipulation; }
+#port button:disabled { cursor: default; }
+#port button:focus-visible { outline: 2px solid #ffd2a6; outline-offset: 2px; }
+#stage:focus { outline: none; }
+#stage:focus-visible { outline: 2px solid #ffd2a6; outline-offset: -4px; }
+#port small { font-size: 12.5px; color: var(--soft); }
+
+/* in the reduced motion mode the camera jumps behind this veil */
+.curtain { position: absolute; inset: 0; background: #04100f; opacity: 0; }
+
+/* header */
+.head { position: absolute; left: 24px; top: 22px; right: 452px; display: flex; justify-content: space-between; align-items: center; }
+.itemName { display: flex; gap: 10px; align-items: center; padding: 5px 14px 5px 8px; border-radius: 10px; background: #071718d9; }
+.itemName svg { width: 34px; height: 34px; color: var(--yellow); }
+.itemName b { display: block; font: 600 21px/1.05 var(--din); }
+.itemName b { white-space: nowrap; }
+.itemName span { font-size: 13px; color: var(--soft); }
+.tally { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 16px; border-radius: 10px; background: #071718e8; }
+.tally span { font-size: 13.5px; color: #c3d8d4; }
+.tally strong { font: 600 27px/1 var(--din); font-variant-numeric: tabular-nums; padding: 6px 10px 4px; border-radius: 6px; background: var(--layer); color: #ffd9b5; transition: background .35s, color .35s; }
+.tally strong.fresh { background: var(--yellow); color: #1c0c00; }
+
+/* panel */
+.panel { position: absolute; right: 24px; top: 24px; width: 396px; height: 474px; }
+.view { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: 18px 12px 12px; border-radius: 16px; background: var(--ink); box-shadow: 0 18px 50px #0008, inset 0 0 0 1px #ffffff0f; pointer-events: auto; }
+.view[hidden] { display: none; }
+.titleRow { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 10px; }
+#port .titleRow :is(h1, h2) { font: 600 25px/1.1 var(--din); }
+#port .titleRow p { font-size: 14px; color: var(--soft); margin-top: 3px; }
+#port .back { width: 44px; height: 44px; flex: none; display: grid; place-items: center; margin-left: -8px; border-radius: 10px; }
+.back svg { width: 22px; height: 22px; }
+#port .back:hover { background: var(--layer); }
+.rows li { border-top: 1px solid var(--line); }
+#port .row { width: 100%; min-height: 60px; display: flex; align-items: center; gap: 13px; padding: 7px 10px; box-sizing: border-box; transition: background .2s; }
+#port .row:not(:disabled):hover { background: var(--layer); }
+.row .mid { flex: 1; min-width: 0; }
+.row :is(.mid, .amount) :is(b, small) { display: block; }
+.row b { font-weight: 600; font-size: 15.5px; }
+.row .amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row b.id { font: 600 18px/1.25 var(--din); letter-spacing: .03em; }
+#port h2.id { letter-spacing: .03em; }
+.number { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 8px; background: var(--layer); font: 600 19px/1 var(--din); font-variant-numeric: tabular-nums; }
+.chip { flex: none; width: 34px; height: 19px; border-radius: 3px; background: repeating-linear-gradient(90deg, #0003 0 2px, transparent 2px 5px), var(--color, #888); box-shadow: inset 0 0 0 1px #ffffff2e; }
+#port .row.pressing, #port .row:not(:disabled):active { background: #173c3d; }
+#port .row.selected { background: #3a2110; box-shadow: inset 4px 0 0 var(--yellow); }
+#port .row.selected small { color: #e6c3a6; }
+.row.selected .number { background: var(--yellow); color: #1c0c00; }
+#port .row:disabled { opacity: .62; }
+
+/* bottom row */
+.footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 8px 2px; border-top: 1px solid var(--line); }
+.total :is(b, small) { display: block; white-space: nowrap; }
+.total b { font-weight: 600; font-variant-numeric: tabular-nums; }
+#port .primary { min-height: 46px; padding: 0 18px; border-radius: 10px; background: var(--yellow); color: #1f0d00; font-weight: 650; white-space: nowrap; transition: background .2s, transform .12s; }
+#port .primary:hover { background: #ffa75f; }
+#port .primary:disabled { background: #20393a; color: #a9c0bc; }
+#port .primary.pressing, #port .primary:active:not(:disabled) { transform: scale(.96); }
+#port .keys { min-height: 46px; display: flex; align-items: center; gap: 12px; padding: 0 6px 0 12px; border-radius: 10px; font-weight: 600; }
+#port .keys:hover { background: var(--layer); }
+.keys i { width: 52px; height: 30px; border-radius: 15px; background: #35595a; position: relative; transition: background .25s; }
+.keys i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #f3fbf9; transition: transform .25s; }
+.keys[aria-checked=true] i { background: var(--yellow); }
+.keys[aria-checked=true] i::after { transform: translateX(22px); }
+
+/* steps of the tracking */
+#port .steps { padding: 4px 10px 12px; border-top: 1px solid var(--line); --score: 44px; }
+.steps li { display: flex; align-items: center; gap: 14px; min-height: var(--score); position: relative; color: var(--soft); }
+.steps i { width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #4c6b69; background: var(--ink); z-index: 1; margin-left: 3px; transition: background .3s, border-color .3s; }
+.steps li + li::before { content: ''; position: absolute; left: 9px; top: calc(var(--score) / -2); height: var(--score); width: 2px; background: #2c4a49; }
+.steps .completed { color: var(--white); }
+.steps .completed i { background: var(--yellow); border-color: var(--yellow); }
+.steps .now { color: #ffd2a6; font-weight: 600; }
+.steps .now i { border-color: var(--yellow); box-shadow: 0 0 0 5px #ff8f3a38; }
+
+/* texts and buttons above the scene */
+#port .sample { position: absolute; left: 24px; bottom: 22px; font-size: 13px; color: #c3d8d4; padding: 6px 11px; border-radius: 7px; background: #071718e0; }
+#port .hint { position: absolute; left: calc((100% - 420px) / 2); bottom: 22px; transform: translateX(-50%); padding: 9px 16px; border-radius: 9px; background: #071718ee; font-size: 15px; white-space: nowrap; transition: opacity .3s; }
+#port .hint.head { opacity: 0; }
+.turnButtons { position: absolute; left: calc((100% - 420px) / 2); top: 53%; transform: translate(-50%, -50%); width: min(640px, 60vw); display: flex; justify-content: space-between; }
+#port .turnButtons button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #071718d9; }
+#port .turnButtons button:hover { background: #12393a; }
+.turnButtons svg { width: 24px; height: 24px; }
+#port .mark { position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: grid; place-items: center; }
+.mark span { width: 34px; height: 28px; display: grid; place-items: center; border-radius: 6px; background: #071718f0; box-shadow: 0 0 0 1px #ffffff38; font: 600 16px/1 var(--din); position: relative; z-index: 1; transition: background .2s, color .2s, transform .2s; }
+.mark::after { content: ''; position: absolute; left: 21px; top: 36px; width: 2px; height: var(--ropes, 0); background: #eef7f4b0; }
+.mark:hover span, .mark.primaryB span { background: var(--yellow); color: #1c0c00; }
+.mark.pressing span { transform: scale(1.25); }
+
+
+
+/* narrower window: the mark goes above the hint */
+@media (orientation: landscape) and (max-width: 1180px) { #port .sample { bottom: 68px; } }
+
+/* phone, upright: the panel is at the bottom */
+@media (orientation: portrait) {
+  .head { left: 8px; right: 8px; top: max(10px, env(safe-area-inset-top)); }
+  .itemName { padding: 4px 10px 4px 6px; }
+  .itemName svg { width: 28px; height: 28px; }
+  .itemName b { font-size: 18px; }
+  .itemName span { font-size: 12px; }
+  .tally { gap: 9px; padding: 4px 5px 4px 11px; }
+  .tally span { font-size: 12.5px; max-width: 88px; line-height: 1.15; }
+  .tally strong { font-size: 24px; }
+  .panel { left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 380px; }
+  .view { top: auto; bottom: 0; padding: 10px 6px 8px; }
+  .titleRow { min-height: 44px; padding: 0 8px 6px; }
+  #port .titleRow :is(h1, h2) { font-size: 21px; }
+  #port .titleRow p { font-size: 13px; margin-top: 1px; }
+  #port .row { min-height: 51px; padding: 4px 9px; }
+  .row b { font-size: 15px; }
+  .row b.id { font-size: 17px; }
+  .footer { padding: 8px 8px 0; }
+  #port .primary { padding: 0 14px; font-size: 14.5px; }
+  #port .hint { left: 50%; bottom: 396px; font-size: 13.5px; padding: 7px 12px; }
+  #port .sample { left: auto; right: 8px; top: 62px; bottom: auto; font-size: 12px; padding: 4px 8px; }
+  .turnButtons { left: 50%; top: 285px; width: calc(100vw - 12px); }
+  #port .turnButtons button { width: 44px; height: 44px; }
+  #port .steps { --score: 38px; }
+}
+/* phone, sideways */
+@media (orientation: landscape) and (max-height: 480px) {
+  .head { left: 8px; right: 346px; top: 8px; }
+  .itemName { padding: 3px 10px 3px 6px; gap: 6px; }
+  .itemName svg { width: 26px; height: 26px; }
+  .itemName b { font-size: 17px; }
+  .itemName span { display: none; }
+  .tally { gap: 8px; padding: 3px 4px 3px 10px; }
+  .tally span { font-size: 12.5px; line-height: 1.1; }
+  .tally strong { font-size: 21px; padding: 5px 8px 3px; }
+  .panel { right: 8px; top: 8px; bottom: 8px; height: auto; width: 326px; }
+  .view { padding: 6px; }
+  .titleRow { min-height: 44px; padding: 0 8px 3px; }
+  #port .titleRow :is(h1, h2) { font-size: 19px; }
+  #port .titleRow p { font-size: 12.5px; margin-top: 0; }
+  #port .row { min-height: 46px; padding: 2px 8px; gap: 10px; line-height: 1.15; }
+  .row b { font-size: 14px; }
+  .row b.id { font-size: 16px; line-height: 1.15; }
+  #port small { font-size: 12px; }
+  .number { width: 32px; height: 32px; font-size: 16px; }
+  .footer { padding: 5px 8px 0; }
+  .total b { font-size: 13.5px; }
+  #port .primary { min-height: 44px; padding: 0 12px; font-size: 14px; }
+  #port .keys { min-height: 44px; }
+  #port .hint { left: calc((100% - 336px) / 2); bottom: 8px; font-size: 13px; padding: 6px 11px; }
+  #port .sample { left: 8px; top: 48px; bottom: auto; font-size: 12px; padding: 3px 8px; }
+  .turnButtons { left: calc((100% - 336px) / 2); top: 55%; width: 400px; }
+  #port .turnButtons button { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { #port * { transition: none !important; } }

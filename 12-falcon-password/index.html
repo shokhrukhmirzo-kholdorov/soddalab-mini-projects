@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>The Falcon That Won’t Look at Your Password — SoddaLab</title>
+<meta name="description" content="A falcon guards the sign-in form: it covers its eyes while you type the password, then turns into a plane and shows your flight. Built with code only, three.js.">
+<link rel="icon" href="../assets/logo-mark.svg">
+<link rel="stylesheet" href="../shared/page.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header id="hood">
+  <span class="mark"><svg viewBox="0 0 48 30" aria-hidden="true"><path d="M2 3c12 1 19 6 22 14C27 9 34 4 46 3c-2 5-6 8-11 9 1 0 3 0 5-1-2 5-6 7-10 7l5 0c-3 4-7 5-11 9-4-4-8-5-11-9l5 0c-4 0-8-2-10-7 2 1 4 1 5 1C8 11 4 8 2 3Z"/></svg><b data-m="name"></b></span>
+  <button id="exit" type="button" data-m="exit"></button>
+</header>
+<main>
+  <section id="welcome">
+    <h1 data-m="heading"></h1>
+    <p data-m="remark"></p>
+    <button id="opening" type="button" class="primary" data-m="opening"></button>
+  </section>
+  <form id="ticket" novalidate autocomplete="off" aria-labelledby="ch-title">
+    <h2 id="ch-title"></h2>
+    <div class="field" id="m-login"><label for="f-login" data-m="login"></label>
+      <div class="box"><input id="f-login" type="text" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="error"><span class="ghost" aria-hidden="true"></span></div></div>
+    <div class="field" id="m-password"><label for="f-password" data-m="password"></label>
+      <div class="box"><input id="f-password" type="password" maxlength="40" autocomplete="off" aria-describedby="error"><span class="ghost" aria-hidden="true"></span></div></div>
+    <p id="error" role="alert"></p>
+    <div class="tearStrip"><button id="f-entry" type="submit" class="primary"></button><p class="small" data-m="note"></p></div>
+  </form>
+  <section id="account" aria-labelledby="k-title">
+    <div class="head"><h2 id="k-title" data-m="next"></h2><span class="sample" data-m="sample"></span></div>
+    <div id="choice" role="radiogroup"></div>
+    <div class="direction">
+      <div><b data-r="code0"></b><span data-r="city0"></span><time data-r="flying"></time></div>
+      <svg viewBox="0 0 120 24" aria-hidden="true"><path class="path" d="M4 18Q60 -4 116 18"/><path class="trail" pathLength="100" d="M4 18Q60 -4 116 18"/></svg>
+      <div><b data-r="code1"></b><span data-r="city1"></span><time data-r="landing"></time></div>
+    </div>
+    <dl>
+      <div><dt data-m="flight"></dt><dd data-r="flight"></dd></div>
+      <div><dt data-m="door"></dt><dd data-r="exit"></dd></div>
+      <div><dt data-m="place"></dt><dd data-r="place"></dd></div>
+      <div><dt data-m="duration"></dt><dd data-r="duration"></dd></div>
+    </dl>
+    <div class="tearStrip"><button id="openFlight" type="button" class="primary"></button><p id="distance"></p></div>
+  </section>
+</main>
+<div id="lower"><p id="hint" role="status"></p><button id="flap" type="button" class="primary" data-m="flap"></button></div>
+<div class="city" id="sh0" aria-hidden="true"></div>
+<div class="city" id="sh1" aria-hidden="true"></div>
+<script src="../shared/page.js" data-scene="./main.js" data-files="hangar.js head.js head-feather.js controls.js cloud.js film.js vortex.js falcon.js text.js feather.js feathers.js continents.js flights.js plane.js surface.js ui.js map.js light.js" data-loading="Lighting the hangar…|Angar chiroqlari yonmoqda…" data-title-uz="Parolni ko‘rmaydigan lochin"></script>
+</body>
+</html>

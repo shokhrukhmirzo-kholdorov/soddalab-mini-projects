@@ -1,0 +1,102 @@
+/* The telemetry panel: dark carbon, while the scene is white ice. Gold is used only for the cursor, the measurement and the main action. */
+:root { --A: #ff5560; --B: #35d6e6; --gold: #ffc15a; --night: #10141b; --night2: #1a202a; --draw: #333c4a; --open: #eef2f7; --soft: #a9b4c4;
+  --font: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif; --background: #c9d2de; --bright: #eef2f7; --text: #1b222d; --mark: #c0222c; }
+#stage { touch-action: none; }
+#loading { font: 500 18px/1.3 var(--font); }
+.top, .panel, .topmost { font-family: var(--font); color: var(--open); font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; user-select: none; box-sizing: border-box; }
+.top *, .panel *, .topmost * { box-sizing: border-box; margin: 0; }
+.panel button, .top button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; min-height: 44px; touch-action: manipulation; }
+:is(.panel, .top) :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.top { position: fixed; inset: 0 0 auto; height: 52px; display: flex; align-items: center; gap: 22px; padding: 0 20px; background: var(--night); }
+.top h1 { font-size: 21px; font-weight: 600; white-space: nowrap; }
+.top .question { flex: 1; min-width: 0; font-size: 15px; color: var(--soft); }
+.top .sample { font-size: 13px; color: var(--night); background: var(--gold); padding: 3px 9px; border-radius: 3px; white-space: nowrap; }
+.top .restart { padding: 0 12px; font-size: 15px; border-radius: 4px; }
+.top .restart:hover { background: var(--night2); }
+
+.panel { position: fixed; inset: auto 0 0; height: 250px; padding: 0 20px 14px; background: var(--night); display: grid; gap: 0 26px; grid-template: 42px 1fr / 384px 1fr 272px; grid-template-areas: "y y y" "j g a"; }
+.guide-row { grid-area: y; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hint { font-size: 16px; } .note { font-size: 14px; color: var(--soft); text-align: right; }
+
+.driverTable { grid-area: j; border-collapse: collapse; width: 100%; height: 190px; font-size: 20px; table-layout: fixed; }
+.driverTable th { font-weight: 400; text-align: right; padding: 0; }
+.driverTable thead th { font-size: 13px; color: var(--soft); height: 26px; }
+.driverTable thead .distance { width: 38%; text-align: left; font-size: 16px; color: var(--gold); }
+.driverTable tbody th { text-align: left; } .driverTable td { text-align: right; padding: 0; color: var(--soft); }
+.driverTable tbody tr { border-top: 1px solid var(--draw); } .driverTable .active td { color: var(--open); }
+.driverTable .gap { font-size: 18px; } .driverTable .gap td, .driverTable .gap th { color: var(--gold); } .driverTable .gap th { font-size: 15px; padding-left: 6px; }
+.select { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 2px 8px 2px 6px; border-radius: 4px; }
+.select .color { width: 5px; align-self: stretch; margin: 5px 0; border-radius: 2px; background: var(--A); opacity: .55; } .select .color.B { background: var(--B); }
+.select[aria-pressed=true] .color { opacity: 1; }
+.select .two { display: grid; line-height: 1.15; } .select .itemName { font-size: 16px; } .select .rowStatus { font-size: 13px; color: var(--soft); }
+.select:not(:disabled) .rowStatus { color: var(--gold); } .select:not(:disabled):hover { background: var(--night2); } .select:disabled { cursor: default; }
+.select.callout { background: var(--night2); box-shadow: inset 0 0 0 1px var(--gold); }
+
+.graph { grid-area: g; min-width: 0; min-height: 0; cursor: ew-resize; touch-action: none; border-radius: 4px; position: relative; }
+.graph svg { position: absolute; inset: 0; display: block; overflow: visible; }
+.grid line { stroke: var(--draw); stroke-width: 1; } .grid .vertical { stroke-opacity: .55; } .grid .base { stroke: #5a6678; }
+.graph text { font: 12px var(--font); fill: var(--soft); } .graph text.itemName { font-size: 13px; fill: var(--open); }
+.turning { fill: #ffffff14; }
+.stripe path { fill: none; stroke-linejoin: round; } .stripe .v { stroke-width: 2.4; } .stripe .b { stroke-width: 1.5; }
+.stripe.A path { stroke: var(--A); } .stripe.B path { stroke: var(--B); }
+.stripe.A .field { stroke: none; fill: var(--A); fill-opacity: .24; } .stripe.B .field { stroke: none; fill: var(--B); fill-opacity: .24; }
+.cursor line { stroke: var(--gold); stroke-width: 1.5; } .cursor .gap { stroke-width: 5; } .cursor .gripShape { fill: var(--gold); }
+.cursor circle { stroke: var(--night); stroke-width: 2; } .cursor .A { fill: var(--A); } .cursor .B { fill: var(--B); }
+
+.actions { grid-area: a; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.pressureSlider { display: block; font-size: 15px; color: var(--soft); transition: opacity .3s; } .pressureSlider span { display: block; } .pressureSlider output { color: var(--open); font-size: 18px; margin-left: 4px; }
+.pressureSlider.hide { opacity: 0; visibility: hidden; }
+.pressureSlider input { appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; touch-action: none; }
+.pressureSlider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--r, var(--A)) calc(var(--f, .5) * 100%), var(--draw) 0); }
+.pressureSlider input::-webkit-slider-thumb { appearance: none; width: 18px; height: 30px; margin-top: -12px; border-radius: 4px; background: var(--open); }
+.pressureSlider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--draw); } .pressureSlider input::-moz-range-progress { height: 6px; background: var(--r, var(--A)); }
+.pressureSlider input::-moz-range-thumb { width: 18px; height: 30px; border: 0; border-radius: 4px; background: var(--open); }
+#primary { width: 100%; height: 56px; border-radius: 5px; background: var(--gold); color: #17120a; font-size: 18px; font-weight: 600; }
+#primary:hover { background: #ffd388; } #primary:active { transform: translateY(1px); }
+#primary.callout { animation: callout 1.6s ease-in-out infinite; } @keyframes callout { 50% { box-shadow: 0 0 0 5px #ffc15a40; } }
+
+.topmost { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; white-space: nowrap; background: var(--night); padding: 5px 11px; border-radius: 4px; font-size: 18px; visibility: hidden; }
+.tag.car { padding-left: 14px; font-size: 22px; } .tag.car.A { box-shadow: inset 4px 0 var(--A); } .tag.car.B { box-shadow: inset 4px 0 var(--B); }
+.tag.measure { background: var(--gold); color: #17120a; font-size: 20px; font-weight: 600; }
+.tag.brake { display: grid; grid-template-columns: auto auto; gap: 0 14px; align-items: baseline; padding: 9px 14px 11px; }
+.tag.brake span { font-size: 14px; color: var(--soft); } .tag.brake b { font-size: 24px; font-weight: 600; text-align: right; min-width: 74px; }
+.tag .column { grid-column: 1 / -1; height: 5px; margin-top: 6px; border-radius: 2px; background: linear-gradient(90deg, #ff9a2e calc(var(--k, 0) * 100%), var(--draw) 0); }
+.tag.handle { color: var(--gold); font-size: 16px; min-height: 44px; min-width: 96px; display: grid; place-items: center; cursor: grab; pointer-events: auto; touch-action: none; padding: 0 26px; }
+.handle:active { cursor: grabbing; }
+.handle::before, .handle::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; border: solid var(--gold); border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); left: 12px; }
+.handle::after { left: auto; right: 12px; transform: translateY(-50%) rotate(225deg); }
+.leaderLine { position: absolute; inset: 0; width: 100%; height: 100%; } .leaderLine line { stroke: var(--open); stroke-width: 1.5; } .leaderLine circle { fill: #ff9a2e; stroke: var(--night); stroke-width: 1.5; }
+.result { position: absolute; left: 28px; top: calc(var(--open-y) + 26px); padding: 16px 22px 17px 24px; background: var(--night); border-radius: 6px; visibility: hidden; border-left: 6px solid var(--gold); }
+.result[data-who=A] { border-color: var(--A); } .result[data-who=B] { border-color: var(--B); }
+.result .who { font-size: 19px; } .result .large { font-size: 58px; line-height: 1.08; font-weight: 600; } .result .times { font-size: 17px; white-space: pre; } .result .basis { font-size: 14px; color: var(--soft); margin-top: 6px; }
+
+/* phone and tablet held upright */
+@media (max-width: 999px) and (orientation: portrait) {
+  .top { height: 48px; padding: 0 6px 0 14px; gap: 10px; } .top .question { display: none; } .top h1 { font-size: 18px; flex: 1; } .top .sample { font-size: 12px; padding: 3px 7px; } .top .restart { padding: 0 8px; font-size: 14px; }
+  .panel { height: 392px; padding: 0 12px max(10px, env(safe-area-inset-bottom)); grid-template: auto 1fr 140px auto / 100%; grid-template-areas: "y" "g" "j" "a"; gap: 4px 0; }
+  .guide-row { display: block; padding-top: 9px; } .hint { font-size: 15px; line-height: 1.25; min-height: 38px; }
+  .note { position: fixed; left: 0; right: 0; bottom: 392px; text-align: center; font-size: 13px; padding: 5px 8px; background: var(--night2); color: var(--open); }
+  .driverTable { height: 138px; font-size: 18px; } .driverTable thead th { height: 20px; } .driverTable .gap { font-size: 16px; } .select { padding: 0 4px; } .select .itemName { font-size: 15px; } .select .rowStatus { font-size: 12px; }
+  .actions { flex-direction: row; align-items: flex-end; gap: 14px; } .pressureSlider { flex: 1; min-width: 0; font-size: 13px; } .pressureSlider output { font-size: 15px; } .pressureSlider input { margin: -8px 0 -4px; display: block; }
+  #primary { width: 180px; height: 50px; font-size: 16px; padding: 0 6px; line-height: 1.1; } .pressureSlider.hide { display: none; } .pressureSlider.hide + #primary { width: 100%; }
+  .tag.car { font-size: 18px; } .tag.measure { font-size: 17px; }
+  .tag.brake { padding: 7px 11px 9px; } .tag.brake b { font-size: 20px; min-width: 64px; } .tag.brake span { font-size: 13px; }
+  .result { left: 12px; top: calc(var(--open-y) + 12px); padding: 10px 16px 11px; } .result .large { font-size: 40px; } .result .who { font-size: 16px; } .result .times { font-size: 15px; } .result .basis { font-size: 12px; margin-top: 3px; }
+}
+/* phone held sideways: the panel is on the right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .top { right: auto; width: calc(100% - 376px); height: 44px; padding: 0 4px 0 14px; gap: 10px; } .top .question { display: none; } .top h1 { font-size: 17px; flex: 1; } .top .sample { font-size: 12px; } .top .restart { font-size: 14px; padding: 0 8px; }
+  .panel { inset: 0 0 0 auto; width: 376px; height: auto; padding: 0 12px 8px; grid-template: auto 1fr 136px auto / 100%; grid-template-areas: "y" "g" "j" "a"; gap: 3px 0; }
+  .guide-row { display: block; padding-top: 6px; } .hint { font-size: 14px; line-height: 1.2; min-height: 34px; }
+  .note { position: fixed; left: 0; width: calc(100% - 376px); bottom: 0; text-align: center; font-size: 13px; padding: 5px 8px; background: var(--night2); color: var(--open); }
+  .driverTable { height: 134px; font-size: 17px; } .driverTable thead th { height: 16px; font-size: 12px; } .driverTable thead .distance { font-size: 14px; } .driverTable .gap { font-size: 15px; } .driverTable .gap th { font-size: 14px; }
+  .select { padding: 0 4px; } .select .itemName { font-size: 15px; } .select .rowStatus { font-size: 12px; }
+  .actions { flex-direction: row; align-items: flex-end; gap: 14px; } .pressureSlider { flex: 1; min-width: 0; font-size: 13px; } .pressureSlider output { font-size: 15px; } .pressureSlider input { margin: -9px 0 -5px; display: block; }
+  #primary { width: 172px; height: 46px; font-size: 16px; padding: 0 6px; line-height: 1.1; } .pressureSlider.hide { display: none; } .pressureSlider.hide + #primary { width: 100%; }
+  .tag.car { font-size: 17px; padding-block: 3px; } .tag.measure { font-size: 16px; padding-block: 3px; }
+  .tag.brake { padding: 6px 11px 8px; } .tag.brake b { font-size: 19px; min-width: 62px; } .tag.brake span { font-size: 13px; }
+  .result { left: 12px; top: calc(var(--open-y) + 10px); padding: 8px 14px 9px; } .result .large { font-size: 32px; } .result .who { font-size: 15px; } .result .times { font-size: 14px; } .result .basis { font-size: 12px; margin-top: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { #primary.callout { animation: none; box-shadow: 0 0 0 4px #ffc15a40; } }

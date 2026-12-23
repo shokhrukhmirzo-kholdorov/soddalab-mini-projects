@@ -1,0 +1,95 @@
+:root { --background: #0d0813; --bright: #3a2455; --text: #efe6fb; --mark: #ffb254;
+  --surface: #160e20; --stripe: #ffffff1c; --gold: #ffb254; --ink: #221304; --calm: #bfb0d6; }
+#stage { touch-action: none; }
+#loading { font: 400 17px/1.4 Bahnschrift, "DIN Alternate", system-ui, sans-serif; letter-spacing: .02em; }
+#editor { position: fixed; inset: 0; pointer-events: none; color: var(--text); font: 400 15px/1.35 Bahnschrift, "DIN Alternate", "Avenir Next", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+#editor :is(button, .handle) { pointer-events: auto; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+#editor button { min-height: 44px; border: 0; border-radius: 6px; cursor: pointer; }
+#editor button:disabled { cursor: default; }
+#editor :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; background: #140c1de0;
+  padding: calc(10px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 10px max(28px, env(safe-area-inset-left)); }
+header h1 { margin: 0 22px 0 0; font-size: 19px; font-weight: 600; white-space: nowrap; }
+.recording { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--calm); }
+.recording b { font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34ch; }
+.recording em { font-style: normal; font-size: 13px; color: var(--gold); white-space: nowrap; }
+.side { display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #1d1329e0; box-shadow: inset 0 0 0 1px var(--stripe); white-space: nowrap; }
+.side:hover { background: #2c1e3de0 !important; }
+.side svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+
+.deck { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px 24px;
+  grid-template-areas: "state state state" "strip strip strip" "play amount action"; background: var(--surface); box-shadow: inset 0 1px 0 var(--stripe);
+  padding: 14px max(28px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left)); }
+.state { grid-area: state; margin: 0; display: flex; gap: 4px 14px; align-items: baseline; }
+.state b { font-size: 19px; font-weight: 600; white-space: nowrap; }
+.state span { color: var(--calm); overflow-wrap: anywhere; }
+.error .state span { color: #ffb3a4; }
+.strip { grid-area: strip; position: relative; height: 74px; margin: 0 -8px; }
+.strip canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.handle { position: absolute; left: 0; top: 0; height: calc(100% - 18px); min-height: 44px; width: 44px; cursor: ew-resize; touch-action: none; }
+.handle.a { margin-left: -44px; }
+.handle i { position: absolute; top: 0; bottom: 0; width: 16px; background: var(--gold); }
+.handle.a i { right: 0; border-radius: 6px 0 0 6px; }
+.handle.b i { left: 0; border-radius: 0 6px 6px 0; }
+.handle i::after { content: ""; position: absolute; left: 7px; right: 7px; top: 32%; bottom: 32%; box-shadow: -1.5px 0 0 var(--ink), 1.5px 0 0 var(--ink); }
+.handle:is(:hover, .active, :focus-visible) i { background: #ffd08f; }
+#editor .handle:focus-visible { outline: 0; }
+.handle:focus-visible i { box-shadow: 0 0 0 2px #fff; }
+.handle.absent { visibility: hidden; pointer-events: none !important; }
+#editor .play { grid-area: play; width: 52px; height: 52px; padding: 0; border-radius: 50%; display: grid; place-content: center; background: var(--text); color: #1b1028; }
+.play svg { width: 28px; height: 28px; fill: currentColor; display: block; }
+#editor .play:disabled { background: #ffffff1f; color: #ffffff70; }
+dl { grid-area: amount; display: flex; gap: 28px; margin: 0; }
+dl div { min-width: 68px; }
+dt { font-size: 13px; color: var(--calm); }
+dd { margin: 0; font-size: 21px; font-weight: 500; white-space: nowrap; }
+.clip dd { color: var(--gold); }
+.actions { grid-area: action; display: flex; justify-content: flex-end; gap: 10px; min-width: 0; }
+.main, .two { padding: 0 20px; white-space: nowrap; }
+#editor .main { min-width: 210px; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 16px; }
+#editor .main:is(:hover, .pressed):enabled { background: #ffd08f; }
+.main.pressed { transform: scale(.97); }
+#editor .main:disabled { background: #ffffff17; color: #cfc2e3; }
+.two { background: none; box-shadow: inset 0 0 0 1px #ffffff3d; }
+.two:hover:enabled { background: #ffffff12; }
+.two.absent { visibility: hidden; }
+.two:disabled { opacity: .5; }
+.tag { position: absolute; left: 0; top: 0; padding: 4px 9px; border-radius: 4px; background: #1a0f08e6; color: #ffd6a0; font-size: 15px; font-weight: 500; white-space: nowrap; opacity: 0; }
+.curtain { position: absolute; inset: 14px; display: grid; place-content: center; border: 2px dashed var(--gold); border-radius: 10px; background: #160e20e0; font-size: 22px; }
+
+@media (max-width: 620px) {
+  header { flex-wrap: wrap; gap: 2px 8px; padding: calc(8px + env(safe-area-inset-top)) 14px 6px; }
+  header h1 { flex: 1; margin: 0; font-size: 18px; }
+  .recording { order: 5; flex: 0 0 100%; gap: 8px; }
+  .recording b { max-width: 20ch; }
+  .deck { grid-template-columns: auto 1fr; grid-template-areas: "state state" "strip strip" "play amount" "action action"; gap: 10px 16px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .state { flex-direction: column; min-height: 68px; }
+  .state b { font-size: 18px; }
+  .strip { height: 72px; margin: 0 -14px; }
+  dl { gap: 8px; justify-content: space-between; }
+  dl div { min-width: 0; }
+  dd { font-size: 19px; }
+  .actions { flex-direction: row-reverse; }
+  #editor .actions button { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 4px 8px; font-size: 15px; line-height: 1.15; white-space: normal; }
+  #editor .main { flex: 1.35 1 0; }
+  .two.absent { display: none; }
+}
+@media (max-height: 480px) and (min-width: 621px) {
+  header { padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 2px; }
+  header h1 { font-size: 16px; margin-right: 12px; }
+  .recording { font-size: 14px; }
+  .deck { gap: 5px 16px; padding-top: 7px; padding-bottom: calc(7px + env(safe-area-inset-bottom)); }
+  .state { font-size: 14px; }
+  .state b { font-size: 15px; }
+  .strip { height: 62px; }
+  #editor .play { width: 44px; height: 44px; }
+  dl { gap: 14px; }
+  dl div { min-width: 56px; }
+  dt { font-size: 12px; line-height: 1.2; }
+  dd { font-size: 16px; line-height: 1.2; }
+  #editor .actions button { font-size: 14px; padding: 0 12px; }
+  #editor .main { min-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { #editor * { transition: none !important; } }

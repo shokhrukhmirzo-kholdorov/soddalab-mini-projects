@@ -1,0 +1,258 @@
+/* phone, upright: search at the top, clear of the keyboard; the lesson at the bottom */
+@media (max-aspect-ratio: 8/10) {
+  .site .top,
+  .site[data-pane] .top {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 50px;
+    border-radius: 0;
+    padding: 0 4px 0 16px;
+  }
+  .site .sheet,
+  .site[data-pane] .sheet {
+    left: 0;
+    top: 50px;
+    width: 100%;
+    max-height: min(300px, 46%);
+    border-radius: 0 0 18px 18px;
+    padding: 14px 16px;
+  }
+  .x404 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .x404 > * {
+    grid-column: 1 / -1;
+  }
+  .x404 > .code4 {
+    grid-column: 1;
+    font-size: 58px;
+  }
+  .site .x404 h1 {
+    grid-column: 2;
+    font-size: 23px;
+    margin: 0;
+  }
+  .x404 .note {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .site .address {
+    margin-top: 8px;
+  }
+  .action {
+    grid-template-columns: 1.25fr 1fr;
+    margin-top: 12px;
+  }
+  .site .base {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .site .textual {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .small4 {
+    font-size: 15px;
+  }
+  .small4 b {
+    font-size: 19px;
+  }
+  .tag {
+    margin: 8px 0 4px;
+  }
+  .cell input {
+    height: 48px;
+  }
+  .site .result {
+    margin-top: 8px;
+    max-height: 112px;
+  }
+  .result li {
+    min-height: 52px;
+    padding: 4px 12px;
+  }
+  .site .case {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .keyboard {
+    display: none;
+  }
+  .openAnyway {
+    margin-top: 8px;
+  }
+  .linking h2 {
+    font-size: 21px;
+  }
+  .site .linking h2 {
+    margin-top: 6px;
+  }
+  .lane {
+    margin-top: 10px;
+  }
+  .site:is([data-pane='lesson'], [data-pane='atHome']) .sheet {
+    top: auto;
+    bottom: 0;
+    height: 56%;
+    max-height: none;
+    border-radius: 18px 18px 0 0;
+    padding-top: 18px;
+  }
+  .lesson h1,
+  .atHome h1 {
+    font-size: 26px;
+  }
+  .workbench {
+    gap: 14px;
+  }
+}
+@media (max-aspect-ratio: 8/10), (max-height: 520px) {
+  .site .toContents {
+    display: block;
+    position: absolute;
+    right: -4px;
+    top: -12px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 480px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+}
+/* when a message is shown, the «Open this lesson» button fits as well */
+@media (max-aspect-ratio: 8/10) {
+  .site[data-pane] .sheet:has(.searchBar:not([hidden]) .openAnyway:not([hidden])) {
+    max-height: 48%;
+  }
+  .searchBar:has(.openAnyway:not([hidden])) .small4 {
+    display: none;
+  }
+}
+/* phone, sideways: a compact column on the left */
+@media (max-height: 520px) and (min-aspect-ratio: 8/10) {
+  .searchBar:has(.openAnyway:not([hidden])) .small4 {
+    display: none;
+  }
+  .site .top,
+  .site[data-pane] .top {
+    left: 0;
+    top: 0;
+    width: 330px;
+    height: 46px;
+    border-radius: 0;
+    padding: 0 4px 0 max(14px, env(safe-area-inset-left));
+  }
+  .site .sheet,
+  .site[data-pane] .sheet {
+    left: 0;
+    top: 46px;
+    width: 330px;
+    max-height: calc(100% - 46px);
+    border-radius: 0 0 16px 0;
+    padding: 12px 14px 12px max(14px, env(safe-area-inset-left));
+  }
+  .site[data-pane='lesson'] :is(.top, .sheet) {
+    width: 408px;
+  }
+  .x404 {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .x404 > * {
+    grid-column: 1 / -1;
+  }
+  .x404 > .code4 {
+    grid-column: 1;
+    font-size: 50px;
+  }
+  .site .x404 h1 {
+    grid-column: 2;
+    font-size: 21px;
+    margin: 0;
+  }
+  .x404 .note {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+  .site .address {
+    margin-top: 8px;
+  }
+  .action {
+    margin-top: 10px;
+    gap: 2px;
+  }
+  .site .base {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .small4 {
+    font-size: 14px;
+  }
+  .small4 b {
+    font-size: 18px;
+  }
+  .tag {
+    margin: 8px 0 4px;
+    font-size: 14px;
+  }
+  .cell input {
+    height: 48px;
+    font-size: 18px;
+  }
+  .site .result {
+    max-height: 116px;
+    margin-top: 8px;
+  }
+  .result li {
+    min-height: 54px;
+    padding: 4px 12px;
+  }
+  .site .case {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .keyboard {
+    display: none;
+  }
+  .openAnyway {
+    margin-top: 8px;
+  }
+  .linking h2 {
+    font-size: 20px;
+  }
+  .site .linking h2 {
+    margin-top: 6px;
+  }
+  .lesson h1,
+  .atHome h1 {
+    font-size: 24px;
+  }
+  .workbench {
+    gap: 12px 14px;
+  }
+  .wire {
+    font-size: 14px;
+  }
+  .site .snippet {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane {
+    animation: none;
+  }
+  .top,
+  .sheet {
+    transition: none;
+  }
+}

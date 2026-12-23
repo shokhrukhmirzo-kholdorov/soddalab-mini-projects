@@ -1,0 +1,788 @@
+/* Ticket style: white paper, dark blue ink, gold and the blue of the falcon's eye. --kx: width of the column */
+:root {
+  --background: #050b1f;
+  --bright: #15275c;
+  --text: #f3e3c4;
+  --mark: #e0ab58;
+  --ink: #0b1838;
+  --ash: #4b587a;
+  --paper: #f7f8fb;
+  --stripe: #c3cbdc;
+  --blue: #1450e6;
+  --golden: #e2ac57;
+  --font: 'Century Gothic', 'Avenir Next', 'Futura', 'URW Gothic', 'Segoe UI', Roboto, sans-serif;
+  --over: max(20px, env(safe-area-inset-top));
+  --left: clamp(28px, 5.2vw, 84px);
+  --kx: 392px;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+}
+body {
+  font-family: var(--font);
+  color: #fff;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#hood {
+  position: fixed;
+  z-index: 4;
+  left: var(--left);
+  right: var(--left);
+  top: var(--over);
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 17px;
+  color: #fbf1dd;
+  text-shadow: 0 1px 6px #030817;
+}
+.mark b {
+  font-weight: 600;
+}
+.mark svg {
+  width: 38px;
+  fill: var(--golden);
+}
+#exit {
+  visibility: hidden;
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #8ea2d6;
+  border-radius: 6px;
+  background: #0a1534;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+#exit:hover {
+  background: #16265a;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.primary:hover {
+  background: #17306e;
+}
+.primary:active,
+.primary.pressed {
+  background: var(--blue);
+  transform: translateY(1px);
+}
+.primary[aria-disabled='true'] {
+  background: #33436f;
+  cursor: default;
+  transform: none;
+}
+:is(button, input):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+:is(#welcome, #hood, #lower) button:focus-visible {
+  outline-color: #fff;
+}
+
+#welcome,
+#ticket,
+#account {
+  position: fixed;
+  z-index: 3;
+  left: var(--left);
+  width: var(--kx);
+  box-sizing: border-box;
+  visibility: hidden;
+}
+#welcome {
+  top: 50%;
+  margin-top: -150px;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: 46px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px #030817;
+}
+#welcome p {
+  margin: 0 0 26px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #e4eafb;
+  max-width: 34ch;
+  text-shadow: 0 1px 8px #030817;
+}
+:is(#welcome, #lower) .primary {
+  width: auto;
+  background: var(--golden);
+  color: #1a1204;
+}
+:is(#welcome, #lower) .primary:is(:hover, .pressed) {
+  background: #ffd48d;
+}
+
+/* ticket: holes on both sides, a tear line */
+#ticket,
+#account {
+  --torn: 128px;
+  padding: 26px 28px 0;
+  border-radius: 12px;
+  color: var(--ink);
+  filter: drop-shadow(0 18px 30px #01040fb0);
+  background:
+    radial-gradient(circle 11px at 0 calc(100% - var(--torn)), #0000 10.5px, var(--paper) 11px) left / 51% 100% no-repeat,
+    radial-gradient(circle 11px at 100% calc(100% - var(--torn)), #0000 10.5px, var(--paper) 11px) right / 51% 100% no-repeat;
+}
+#ticket {
+  top: 50%;
+  margin-top: -226px;
+}
+#account {
+  top: 50%;
+  margin-top: -235px;
+}
+h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.field {
+  margin-top: 16px;
+}
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.box {
+  position: relative;
+}
+.box input {
+  width: 100%;
+  height: 54px;
+  box-sizing: border-box;
+  padding: 0 15px;
+  border: 2px solid var(--stripe);
+  border-radius: 6px;
+  background: #fff;
+  color: #071230;
+  font: 600 21px/1.2 var(--font);
+  caret-color: var(--blue);
+}
+.box input:focus,
+.focus .box input {
+  border-color: var(--blue);
+  outline: none;
+  box-shadow: 0 0 0 3px #1450e633;
+}
+.bad .box input {
+  border-color: #b3182b;
+}
+.ghost {
+  position: absolute;
+  left: 17px;
+  top: 0;
+  height: 54px;
+  line-height: 54px;
+  font-size: 21px;
+  font-weight: 600;
+  color: #071230;
+  pointer-events: none;
+  white-space: pre;
+}
+.focus .ghost::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 26px;
+  margin-left: 1px;
+  vertical-align: -5px;
+  background: var(--blue);
+}
+#error {
+  min-height: 20px;
+  margin: 9px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #a81226;
+}
+.tearStrip {
+  height: var(--torn);
+  margin: 6px -28px 0;
+  padding: 20px 28px 0;
+  box-sizing: border-box;
+  border-top: 2px dashed #b9c3d8;
+}
+.small {
+  margin: 11px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ash);
+  text-align: center;
+}
+
+#account .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.sample {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b4300;
+  background: #ffe4b3;
+  padding: 5px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#choice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#choice button {
+  min-height: 46px;
+  padding: 0 4px;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+#choice button + button {
+  border-left: 2px solid var(--ink);
+}
+#choice button:hover {
+  background: #dde5fa;
+}
+#choice [aria-checked='true'],
+#choice [aria-checked='true']:hover {
+  background: var(--ink);
+  color: #fff;
+}
+#choice button:focus-visible {
+  outline-offset: -5px;
+  outline-color: #5b8bff;
+}
+.direction {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+.direction div {
+  display: grid;
+}
+.direction div:last-child {
+  text-align: right;
+}
+.direction b {
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.direction span {
+  font-size: 14px;
+  color: var(--ash);
+  margin-top: 4px;
+}
+.direction time {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.direction svg {
+  width: 100%;
+  overflow: visible;
+  fill: none;
+}
+.path {
+  stroke: #b9c3d8;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.trail {
+  stroke: #c17d14;
+  stroke-width: 4;
+  stroke-dasharray: 0 200;
+}
+dl {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 0;
+}
+dt {
+  font-size: 13px;
+  color: var(--ash);
+}
+dd {
+  margin: 3px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#distance {
+  margin: 11px 0 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#account .tearStrip {
+  margin-top: 18px;
+}
+
+#lower {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+#lower button {
+  pointer-events: auto;
+  display: none;
+}
+#hint {
+  margin: 0;
+  padding: 9px 16px;
+  border-radius: 6px;
+  background: #071130;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+#hint:empty {
+  visibility: hidden;
+}
+
+.city {
+  position: fixed;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #071130;
+  color: #ffe2ae;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+.city::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid #0000;
+  border-top-color: #071130;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 1100px) and (min-width: 700px) and (min-height: 501px) {
+  :root {
+    --kx: 350px;
+  }
+  h1 {
+    font-size: 38px;
+  }
+}
+
+/* phone, upright */
+@media (max-width: 699px) {
+  :root {
+    --left: 14px;
+    --kx: auto;
+  }
+  #welcome,
+  #ticket,
+  #account {
+    top: auto;
+    right: var(--left);
+    margin: 0 auto;
+    max-width: 430px;
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + var(--kb, 0px));
+  }
+  #welcome {
+    bottom: max(82px, calc(env(safe-area-inset-bottom) + 68px));
+    text-align: center;
+  }
+  h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+  #welcome p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 0 auto 18px;
+  }
+  #welcome .primary {
+    margin: 0 auto;
+  }
+  #ticket,
+  #account {
+    padding: 18px 20px 0;
+    --torn: 108px;
+  }
+  #ticket {
+    --torn: 122px;
+  }
+  .tearStrip {
+    margin: 2px -20px 0;
+    padding: 16px 20px 0;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .field {
+    margin-top: 10px;
+  }
+  .field label {
+    margin-bottom: 4px;
+  }
+  .box input {
+    height: 50px;
+  }
+  .ghost {
+    height: 50px;
+    line-height: 50px;
+  }
+  .small,
+  #distance {
+    margin-top: 9px;
+  }
+  #error {
+    margin-top: 6px;
+    min-height: 18px;
+  }
+  #choice,
+  .direction,
+  dl {
+    margin-top: 12px;
+  }
+  #account .tearStrip {
+    margin-top: 12px;
+  }
+  .direction b {
+    font-size: 32px;
+  }
+  #lower {
+    width: calc(100vw - 28px);
+  }
+  #hint {
+    white-space: normal;
+    text-align: center;
+  }
+  :is(.form, .account) #lower {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + var(--card, 360px) + 10px + var(--kb, 0px));
+  }
+}
+
+/* phone, sideways */
+@media (max-height: 500px) and (min-width: 600px) {
+  :root {
+    --over: 8px;
+    --left: max(20px, env(safe-area-inset-left));
+    --kx: 328px;
+  }
+  .mark {
+    font-size: 15px;
+  }
+  .mark svg {
+    width: 32px;
+  }
+  #welcome {
+    margin-top: -110px;
+  }
+  h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+  }
+  #welcome p {
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
+  .primary {
+    min-height: 46px;
+    font-size: 17px;
+  }
+  #ticket,
+  #account {
+    top: auto;
+    margin: 0;
+    bottom: 8px;
+    padding: 12px 18px 0;
+    --torn: 86px;
+  }
+  #ticket {
+    --torn: 104px;
+  }
+  .tearStrip {
+    margin: 2px -18px 0;
+    padding: 10px 18px 0;
+  }
+  #account .tearStrip {
+    margin-top: 9px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+  .field {
+    margin-top: 5px;
+  }
+  .field label {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+  .box input {
+    height: 46px;
+    font-size: 19px;
+  }
+  .ghost {
+    height: 46px;
+    line-height: 46px;
+    font-size: 19px;
+  }
+  #error {
+    margin-top: 3px;
+    min-height: 17px;
+    font-size: 13px;
+  }
+  .small,
+  #distance {
+    margin-top: 5px;
+    font-size: 13px;
+  }
+  #choice {
+    margin-top: 8px;
+  }
+  #choice button {
+    min-height: 44px;
+  }
+  .direction,
+  dl {
+    margin-top: 9px;
+  }
+  .direction b {
+    font-size: 28px;
+  }
+  .direction span {
+    margin-top: 1px;
+    font-size: 13px;
+  }
+  .direction time {
+    font-size: 17px;
+    margin-top: 1px;
+  }
+  dd {
+    font-size: 15px;
+    margin-top: 1px;
+  }
+  #lower {
+    left: auto;
+    right: var(--left);
+    bottom: 10px;
+    transform: none;
+  }
+  #hint {
+    font-size: 14px;
+    padding: 7px 12px;
+  }
+}
+/* dark veil under the welcome text: the writing always has a clear background */
+#welcome::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -90px -120px -90px calc(-1 * var(--left) - 20px);
+  background: linear-gradient(90deg, #050c22 0 62%, #050c2200 100%);
+  opacity: 0.9;
+  -webkit-mask: linear-gradient(#0000, #000 22% 78%, #0000);
+  mask: linear-gradient(#0000, #000 22% 78%, #0000);
+}
+@media (max-width: 699px) {
+  #welcome::before {
+    inset: -60px -14px -90px;
+    background: linear-gradient(#050c2200, #050c22 34%);
+    opacity: 0.94;
+    -webkit-mask: none;
+    mask: none;
+  }
+}
+
+/* small notes use the system typeface, not the thin geometric one: it stays crisp at small sizes */
+.small,
+dt,
+.direction span,
+#welcome p,
+#hint {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.small,
+dt,
+.direction span {
+  font-weight: 600;
+  color: #3d4a6b;
+}
+
+/* on-screen keyboard open, upright phone: a compact ticket, the falcon stays at the top */
+.narrow #ticket {
+  --torn: 92px;
+  padding: 12px 18px 0;
+}
+.narrow #ticket h2 {
+  font-size: 20px;
+}
+.narrow .field {
+  margin-top: 6px;
+}
+.narrow .field label {
+  margin-bottom: 2px;
+}
+.narrow .box input {
+  height: 46px;
+}
+.narrow .ghost {
+  height: 46px;
+  line-height: 46px;
+}
+.narrow #error {
+  min-height: 0;
+  margin-top: 4px;
+}
+.narrow #ticket .tearStrip {
+  margin: 8px -18px 0;
+  padding: 9px 18px 0;
+}
+.narrow #ticket .primary {
+  min-height: 46px;
+}
+.narrow .small {
+  margin-top: 7px;
+}
+.narrow.form :is(#hood, #hint) {
+  visibility: hidden;
+}
+.narrow #welcome {
+  bottom: 16px;
+}
+.narrow #welcome p {
+  margin-bottom: 12px;
+}
+
+/* keyboard on a phone held sideways: the ticket becomes a single row at the bottom */
+.row #ticket {
+  --torn: 0px;
+  left: 10px;
+  right: 10px;
+  bottom: calc(6px + var(--kb, 0px));
+  width: auto;
+  padding: 8px 14px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 150px;
+  column-gap: 12px;
+  align-items: end;
+  background: var(--paper);
+}
+.row #ticket :is(h2, .small) {
+  display: none;
+}
+.row .field {
+  margin: 0;
+}
+.row #ticket .tearStrip {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.row #error {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  min-height: 0;
+  margin: 0 0 2px;
+}
+.row.form :is(#hood, #hint) {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary:active,
+  .primary.pressed {
+    transform: none;
+  }
+}
+
+/* while loading, the cards are drawn in advance (invisible to the eye) */
+.warmup :is(#welcome, #ticket, #account) {
+  visibility: visible !important;
+  transform: translate(-0.4px, 0.3px) !important;
+  will-change: transform !important;
+  opacity: 0.004 !important;
+  z-index: 99;
+  pointer-events: none;
+}
+
+/* the narrowest phones: the note takes two lines */
+@media (max-width: 370px) {
+  #ticket {
+    --torn: 134px;
+  }
+  .narrow #ticket {
+    --torn: 110px;
+  }
+  .direction b {
+    font-size: 27px;
+  }
+  dd {
+    font-size: 15px;
+  }
+  .sample {
+    padding: 4px 6px;
+  }
+}

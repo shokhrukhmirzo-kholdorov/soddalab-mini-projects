@@ -1,0 +1,38 @@
+export const TEXT = {
+  uz: {
+    title: 'Ranglar kimyosi', note: 'Suratdan palitra', step: ['Surat', 'Ajratish', 'Palitra', 'Saqlash', 'Aralashtirish', 'Kod'], menu: 'Bosqichlar', palette: 'Palitra', head: 'bo‘sh', css: 'rang',
+    s: [
+      ['Suratni tashlang', 'Ranglar shu suratning piksellaridan olinadi. Fayl faqat brauzeringizda qoladi.'],
+      ['Ranglar ajralmoqda', 'Fasad, osmon va suv ranglari idishlarga oqib tushyapti.'],
+      ['Palitrani ko‘ring', 'Idish ustiga boring yoki rangni bosing: HEX kodi nusxalanadi.'],
+      ['Bitta tusni saqlang', 'Oltin qopqoqli rang o‘zgarmaydi. Qolganlarini almashtirib ko‘ring.'],
+      ['Aralashtirib ko‘ring', 'Ikki rangni tanlang va oqim nisbatini suring.'],
+      ['Kodga aylantiring', 'Beshta CSS o‘zgaruvchisini bir bosishda oling.'],
+    ],
+    self: 'Suratingiz ranglari idishlarga oqib tushyapti.',
+    separate: 'Ranglarni ajratish', load: 'O‘z suratingiz', sample: 'Namuna surat', drop: 'Suratni shu yerga qo‘yib yuboring', lockIt: (i) => `${i}-rangni qulflash`, unlocked: 'Qulfsiz davom etish',
+    other: 'Boshqa ranglar', returnIt: 'Qaytarish', toMix: 'Aralashtirishga o‘tish', first: 'Birinchi', secondary: 'Ikkinchi', ratio: 'Oqim nisbati', put: '5-rangga qo‘yish', skipPlacing: 'Qo‘ymasdan davom etish', opening: '5-qulfni ochish',
+    snippet: 'CSS kodini nusxalash', fresh: 'Yangi surat', copied: 'Nusxalandi', copyFailed: 'Nusxalashga ruxsat yo‘q. Kod belgilandi: Ctrl+C bosing.', copyFailedHex: (h) => `Nusxalashga ruxsat yo‘q. Kod: ${h}`,
+    message: { fewer: 'Suratda farqli rang kam ekan. Qolgan idishlarga shu rangning och va to‘q tuslari quyildi.', all: 'Hamma rang qulflangan. Almashtirish uchun bittasini oching.', tones: 'Suratdagi boshqa farqli ranglar tugadi. Qolganiga hosila tuslar qo‘yildi.', turned: 'Hamma tuslar ko‘rib chiqildi. Ranglar boshidan ko‘rsatilmoqda.', lock5: '5-rang qulflangan. Qo‘yish uchun avval qulfini oching.' },
+    error: { kind: 'Bu fayl surat emas. PNG, JPG, WebP, GIF yoki AVIF tanlang.', volume: 'Surat juda katta: 25 MB dan oshmasin.', size: 'Suratning o‘lchami juda katta: 60 megapikseldan oshmasin.', corrupt: 'Suratni ochib bo‘lmadi. Fayl buzilgan bo‘lishi mumkin.', empty: 'Bu surat butunlay shaffof, rang topilmadi.' },
+    shareOf: (u) => (u < .01 ? 'suratning 1 foizidan kami' : `suratning ${Math.round(u * 100)} foizi`), derived: 'hosila tus', old: 'oldingi suratdan', mixture: 'aralashma', copyAria: (i, h) => `${i}-rang ${h}. Nusxalash`, lockAria: (i, q) => (q ? `${i}-rang qulfini ochish` : `${i}-rangni qulflash`), sourceAria: (t, i, h) => `${t} rang: ${i}, ${h}`, ratioAria: (a, b) => `${a}% birinchi, ${b}% ikkinchi rang`, vessel: (i) => `${i}-idish bo‘sh`,
+  },
+  en: {
+    title: 'Color Chemistry', note: 'Palette from a photo', step: ['Photo', 'Extract', 'Palette', 'Keep', 'Mix', 'Code'], menu: 'Steps', palette: 'Palette', head: 'empty', css: 'color',
+    s: [
+      ['Drop a photo', 'Colors are read from the pixels of this photo. The file never leaves your browser.'],
+      ['Extracting colors', 'The facade, sky and water are pouring into the flasks.'],
+      ['See the palette', 'Hover over a flask or press a color to copy its HEX code.'],
+      ['Keep one shade', 'The color under the gold stopper stays. Swap the others freely.'],
+      ['Try a mix', 'Pick two colors and slide the ratio of the streams.'],
+      ['Turn it into code', 'Take five CSS variables with one press.'],
+    ],
+    self: 'The colors of your photo are pouring into the flasks.',
+    separate: 'Extract colors', load: 'Your own photo', sample: 'Sample photo', drop: 'Drop the photo here', lockIt: (i) => `Lock color ${i}`, unlocked: 'Continue without a lock',
+    other: 'Other colors', returnIt: 'Undo', toMix: 'Go to mixing', first: 'First', secondary: 'Second', ratio: 'Stream ratio', put: 'Set as color 5', skipPlacing: 'Continue without it', opening: 'Unlock color 5',
+    snippet: 'Copy the CSS code', fresh: 'New photo', copied: 'Copied', copyFailed: 'Copying is not allowed. The code is selected: press Ctrl+C.', copyFailedHex: (h) => `Copying is not allowed. Code: ${h}`,
+    message: { fewer: 'This photo has few distinct colors. The other flasks hold lighter and darker shades of them.', all: 'Every color is locked. Unlock one to swap it.', tones: 'No other distinct colors are left in this photo. Derived shades fill the rest.', turned: 'You have seen every shade. Starting over from the first colors.', lock5: 'Color 5 is locked. Unlock it before setting the mix.' },
+    error: { kind: 'This file is not a photo. Choose PNG, JPG, WebP, GIF or AVIF.', volume: 'The photo is too large: 25 MB at most.', size: 'The photo dimensions are too large: 60 megapixels at most.', corrupt: 'The photo could not be opened. The file may be damaged.', empty: 'This photo is fully transparent, no colors found.' },
+    shareOf: (u) => (u < .01 ? 'under 1% of the photo' : `${Math.round(u * 100)}% of the photo`), derived: 'derived shade', old: 'from the earlier photo', mixture: 'mix', copyAria: (i, h) => `Color ${i}, ${h}. Copy`, lockAria: (i, q) => (q ? `Unlock color ${i}` : `Lock color ${i}`), sourceAria: (t, i, h) => `${t} color: ${i}, ${h}`, ratioAria: (a, b) => `${a}% first, ${b}% second color`, vessel: (i) => `Flask ${i} is empty`,
+  },
+};
