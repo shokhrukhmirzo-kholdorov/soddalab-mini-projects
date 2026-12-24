@@ -1,6 +1,12 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '47-red-ribbon',
+    preview: 'preview.jpg',
+    title: { en: 'Red Ribbon', uz: 'Qizil lenta' },
+    text: { en: 'One red ribbon becomes a sign-in form, then a gift with a golden tree inside.', uz: 'Bitta qizil lenta avval kirish shakliga, keyin ichida oltin archa bor sovg‘aga aylanadi.' },
+  },
+  {
     folder: '46-shadow-tree',
     preview: 'preview.jpg',
     title: { en: 'Shadow Tree', uz: 'Soya archa' },
