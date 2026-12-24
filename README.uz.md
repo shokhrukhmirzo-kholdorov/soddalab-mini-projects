@@ -10,6 +10,7 @@ Kod bilan yaratilgan kichik 3D sahnalar. Ular brauzerda [three.js](https://three
 
 | | Loyiha | Jonli | Kod |
 |---|---|---|---|
+| [![Soya archa](46-shadow-tree/preview.jpg)](https://lab.soddalab.uz/46-shadow-tree/?lang=uz) | **46 Soya archa**<br>Oltin bo‘laklar havoda osilib turadi, soyasi esa archa bo‘lib tushadi | [Ochish](https://lab.soddalab.uz/46-shadow-tree/?lang=uz) | [Papka](46-shadow-tree/) |
 | [![Vaqt ichidagi auksion](45-clock-auction/preview.jpg)](https://lab.soddalab.uz/45-clock-auction/?lang=uz) | **45 Vaqt ichidagi auksion**<br>Soat ichidagi eski kamera uchun dastak bilan narx taklif qiling | [Ochish](https://lab.soddalab.uz/45-clock-auction/?lang=uz) | [Papka](45-clock-auction/) |
 | [![Havoda to‘qilgan krossovka](44-knitted-sneaker/preview.jpg)](https://lab.soddalab.uz/44-knitted-sneaker/?lang=uz) | **44 Havoda to‘qilgan krossovka**<br>Oyoq uzunligini kiriting va o‘lchamingiz to‘qilishini ko‘ring | [Ochish](https://lab.soddalab.uz/44-knitted-sneaker/?lang=uz) | [Papka](44-knitted-sneaker/) |
 | [![Posilka kuzatuvi](43-parcel-city/preview.jpg)](https://lab.soddalab.uz/43-parcel-city/?lang=uz) | **43 Posilka kuzatuvi**<br>Quti ochilib, posilka yo‘li ko‘rinadigan karton shaharga aylanadi | [Ochish](https://lab.soddalab.uz/43-parcel-city/?lang=uz) | [Papka](43-parcel-city/) |

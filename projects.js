@@ -1,6 +1,12 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '46-shadow-tree',
+    preview: 'preview.jpg',
+    title: { en: 'Shadow Tree', uz: 'Soya archa' },
+    text: { en: 'Golden shards hang in the air, and their shadow is a New Year tree.', uz: 'Oltin bo‘laklar havoda osilib turadi, soyasi esa archa bo‘lib tushadi.' },
+  },
+  {
     folder: '45-clock-auction',
     preview: 'preview.jpg',
     title: { en: 'The Auction Inside a Clock', uz: 'Vaqt ichidagi auksion' },

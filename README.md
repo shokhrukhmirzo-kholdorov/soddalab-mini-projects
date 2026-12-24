@@ -10,6 +10,7 @@ Small 3D scenes made with code. They run live in the browser with [three.js](htt
 
 | | Project | Live | Code |
 |---|---|---|---|
+| [![Shadow Tree](46-shadow-tree/preview.jpg)](https://lab.soddalab.uz/46-shadow-tree/) | **46 Shadow Tree**<br>Golden shards hang in the air, and their shadow is a New Year tree | [Open](https://lab.soddalab.uz/46-shadow-tree/) | [Folder](46-shadow-tree/) |
 | [![The Auction Inside a Clock](45-clock-auction/preview.jpg)](https://lab.soddalab.uz/45-clock-auction/) | **45 The Auction Inside a Clock**<br>Pull the lever to bid on a vintage camera inside a clock | [Open](https://lab.soddalab.uz/45-clock-auction/) | [Folder](45-clock-auction/) |
 | [![Sneaker Knitted in Mid-Air](44-knitted-sneaker/preview.jpg)](https://lab.soddalab.uz/44-knitted-sneaker/) | **44 Sneaker Knitted in Mid-Air**<br>Enter your foot length and watch your size being knitted | [Open](https://lab.soddalab.uz/44-knitted-sneaker/) | [Folder](44-knitted-sneaker/) |
 | [![Parcel Tracking](43-parcel-city/preview.jpg)](https://lab.soddalab.uz/43-parcel-city/) | **43 Parcel Tracking**<br>A parcel box opens into a cardboard city with its route | [Open](https://lab.soddalab.uz/43-parcel-city/) | [Folder](43-parcel-city/) |
