@@ -1,6 +1,48 @@
 // The gallery reads this list. New project: add one entry at the TOP (newest first).
 window.PROJECTS = [
   {
+    folder: '54-northern-lights',
+    preview: 'preview.jpg',
+    title: { en: 'Northern Lights', uz: 'Shimol yog‘dusi' },
+    text: { en: 'The northern lights draw a sign-in form over a frozen lake, then light a green path to the dawn.', uz: 'Shimol yog‘dusi muzlagan ko‘l ustida kirish formasini chizadi, keyin tong tomon yashil yo‘l yoqadi.' },
+  },
+  {
+    folder: '53-liquid-ice',
+    preview: 'preview.jpg',
+    title: { en: 'Liquid Ice', uz: 'Suyuq muz' },
+    text: { en: 'A ball of water splits and freezes into a sign-in form. Sign in and the ice shatters around a giant snowflake.', uz: 'Suv shari bo‘linib, muzlab, kirish formasiga aylanadi. Kirsangiz, muz parchalanib, bahaybat qor parchasi ochiladi.' },
+  },
+  {
+    folder: '52-upside-down-world',
+    preview: 'preview.jpg',
+    title: { en: 'Upside-Down World', uz: 'Teskari dunyo' },
+    text: { en: 'Two snowy villages hang from each other around a sign-in form. Sign in and they join into one floating island.', uz: 'Ikki qorli qishloq kirish formasi atrofida bir-biriga teskari turadi. Kirsangiz, ular bitta suzuvchi orolga birlashadi.' },
+  },
+  {
+    folder: '51-paper-winter',
+    preview: 'preview.jpg',
+    title: { en: 'Paper Winter', uz: 'Qog‘oz qish' },
+    text: { en: 'One sheet of paper folds into a winter village, a sign-in form and a flying crane.', uz: 'Bitta qog‘oz varaq qishki qishloqqa, kirish formasiga va uchayotgan turnaga aylanadi.' },
+  },
+  {
+    folder: '50-moon-fisher',
+    preview: 'preview.jpg',
+    title: { en: 'Moon Fisher', uz: 'Oydagi baliqchi' },
+    text: { en: 'A felt snowman on the moon fishes a sign-in form out of the clouds, then a golden star.', uz: 'Oydagi kigiz qorbobo bulutlar orasidan avval kirish formasini, keyin oltin yulduzni tutadi.' },
+  },
+  {
+    folder: '49-runaway-star',
+    preview: 'preview.jpg',
+    title: { en: 'Runaway Star', uz: 'Qochgan yulduzcha' },
+    text: { en: 'A star escapes from a line of code, builds a New Year tree and lands on its top.', uz: 'Yulduzcha kod satridan qochib chiqadi, archa quradi va uning uchiga qo‘nadi.' },
+  },
+  {
+    folder: '48-endless-gifts',
+    preview: 'preview.jpg',
+    title: { en: 'Endless Gifts', uz: 'Cheksiz sovg‘alar' },
+    text: { en: 'Every gift box hides a smaller one, and the last golden box holds a whole snowy village.', uz: 'Har bir sovg‘a qutisidan kichikrog‘i chiqadi, oxirgi oltin quti ichida esa butun boshli qorli qishloq bor.' },
+  },
+  {
     folder: '47-red-ribbon',
     preview: 'preview.jpg',
     title: { en: 'Red Ribbon', uz: 'Qizil lenta' },
